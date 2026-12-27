@@ -1,4 +1,5 @@
 import Image from "next/image";
+import OneSystem from "@/components/OneSystem";
 import Header from "@/components/Header";
 import World from "@/components/World";
 import Motion from "@/components/Motion";
@@ -111,6 +112,7 @@ export default function Home() {
         </section>
 
         <section className="more" data-stage="products" aria-labelledby="more-h">
+          <OneSystem />
           <h2 id="more-h" className="big">Also ours</h2>
           <div className="bento">
             {PRODUCTS.map((p) => (

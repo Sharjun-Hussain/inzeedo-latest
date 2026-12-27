@@ -149,13 +149,15 @@ article:hover > .b-in::after { opacity: 1; }
 .b-mosque .b-in { background: linear-gradient(150deg, #06463d, #04615a 60%, #0b3558); }
 .b-qpro .b-in { background: linear-gradient(150deg, #0d1f7a, #2440cc); }
 .b-art svg { width: 100%; height: 100%; }
-.b-mosque svg { fill: none; stroke: #ffd98a; stroke-width: 2; opacity: .8; mask: linear-gradient(#000 25%, #0000 68%); }
-.b-mosque circle { fill: #ffd98a; stroke: none; }
-.b-mosque g { transform-box: fill-box; transform-origin: center; animation: turn 14s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -.7s); }
-@keyframes turn { to { transform: rotate(90deg) scale(.86); } }
-.b-qpro svg { fill: #ffffff0a; stroke: #dbe4ff; stroke-width: 2.4; stroke-linejoin: round; mask: linear-gradient(#000 35%, #0000 66%); }
-.b-qpro path { stroke-dasharray: 1; animation: rise-line 9s ease-in-out infinite; animation-delay: calc(var(--d) * .16s); }
-@keyframes rise-line { 0%, 4% { stroke-dashoffset: 1; } 34%, 88% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+/* Line drawings: a still picture, with one layer (.move) sliding inside it. */
+.art { position: absolute; inset: 0; container-type: size; overflow: clip; mask: var(--fade); } .art > div { position: absolute; left: var(--x, 50%); translate: -50% 0; }
+.art .move { position: absolute; inset: 0; will-change: transform; } .b-art .art svg, .wall .art svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
+.art-stars { --fade: linear-gradient(#000 25%, #0000 68%); } .art-stars > div { width: max(100cqw, 120cqh); aspect-ratio: 720/600; top: 50%; translate: -50% -50%; }
+.art-stars .move { inset: -20% 0 0 -16.667%; animation: drift 26s linear infinite; } .art-stars svg { fill: none; stroke: #ffd98acc; stroke-width: 2; } .art-stars circle { fill: #ffd98acc; stroke: none; }
+@keyframes drift { to { transform: translate(14.2857%, 16.6667%); } }
+.art-frame { --fade: linear-gradient(#000 42%, #0000 72%); } .art-frame > div { width: var(--w, max(62cqw, 66cqh)); aspect-ratio: 720/970; top: 0; }
+.art-frame svg { fill: #ffffff0a; stroke: #dbe4ff; stroke-width: 2.4; stroke-linejoin: round; } .art-frame .move { animation: hoist 7s ease-in-out infinite alternate; }
+@keyframes hoist { from { transform: translate(-34.444%, -12.784%); } }
 
 /* steps */
 .gl .steps { height: 560svh; }

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Shell from "@/components/Shell";
+import OneSystem from "@/components/OneSystem";
 import { StarPattern, Building } from "@/components/Drawings";
 import { kind, lkr } from "@/lib/pages";
 import { meta } from "@/lib/site";
@@ -26,6 +27,7 @@ export default function Products() {
           </a>
         ))}
       </section>
+      <OneSystem />
     </Shell>
   );
 }

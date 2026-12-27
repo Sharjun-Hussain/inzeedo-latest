@@ -33,6 +33,16 @@ export default function PageView({ p }) {
         <figure className="shot"><div className="win"><i /><Image src={p.shot[0]} alt={p.shot[3]} width={p.shot[1]} height={p.shot[2]} sizes="(min-width: 900px) 70vw, 100vw" /></div><figcaption>{p.shot[4]}</figcaption></figure>
       )}
 
+      {p.web && (
+        <section className="shot web" aria-labelledby="web-h">
+          <h2 id="web-h">{p.web.title}</h2>
+          <div className="web-in">
+            {p.web.shots.map(([src, label, alt], i) => <figure key={src}><div className="win"><i /><Image src={src} alt={alt} width={1800} height={1125} sizes={i ? "(min-width: 760px) 46vw, 92vw" : "92vw"} /></div><figcaption>{label}</figcaption></figure>)}
+          </div>
+          <p><small>Real screens with sample data</small></p>
+        </section>
+      )}
+
       <section className="list" id="features" aria-labelledby="f-h">
         <h2 id="f-h">{p.head}</h2>
         <ul>{p.features.map(([n, t]) => <li key={n}><h3>{n}</h3><p>{t}</p></li>)}</ul>

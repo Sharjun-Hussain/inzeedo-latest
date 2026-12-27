@@ -79,4 +79,4 @@ If you can answer all four, keep what you have. If you are stuck on the first tw
 
 ## What we sell, so you know
 
-We make both. Inzeedo POS is a one-time price for shops that need billing, stock and customer credit. CoDesk is our ERP, with a monthly subscription based on branches and users. If you ask us for CoDesk and a POS is enough, we will tell you.
+We make both, and they are one system in two sizes. Inzeedo POS is a one-time price for shops that need billing, stock and customer credit. CoDesk is our ERP, with a monthly subscription based on branches and users. If you ask us for CoDesk and a POS is enough, we will tell you.
