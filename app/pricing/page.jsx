@@ -8,7 +8,7 @@ const FAQ = [
   ["What is not included?", "Printers, scanners, computers and other hardware. For online stores, connecting a payment gateway is quoted separately."],
   ["Why is there no price for CoDesk?", "CoDesk is a monthly subscription, and the amount depends on your branches and users. Send us both and we will reply with a figure."],
   ["How do you price custom software and apps?", "We agree a written scope first, then give you a fixed price for each stage. You know the full cost before we start."],
-  ["Is there a special price for masjids?", "Yes. e-Mosque is LKR 45,000, which is our community rate."],
+  ["Is there a special price for masjids?", "Yes. Masjid Ledger is LKR 45,000, which is our community rate."],
 ];
 
 export default function Pricing() {

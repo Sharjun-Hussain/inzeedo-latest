@@ -86,4 +86,4 @@ Put it on the notice board a week before the meeting. Questions asked early are 
 
 A book is fine for forty families. With three hundred, the grid gets long and the reminders take every weekend.
 
-We built [e-Mosque](/e-mosque) for that. It keeps members, sanda, donations, vouchers and reports together on the web, and the Android app is in closed testing. If your masjid would like to try it, send us a message.
+We built [Masjid Ledger](/e-mosque) for that. It keeps members, sanda, donations, vouchers and reports together on the web, and the Android app is in closed testing. If your masjid would like to try it, send us a message.
