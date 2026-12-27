@@ -37,7 +37,7 @@ export default function PageView({ p }) {
         <section className="shot web" aria-labelledby="web-h">
           <h2 id="web-h">{p.web.title}</h2>
           <div className="web-in">
-            {p.web.shots.map(([src, label, alt], i) => <figure key={src}><div className="win"><i /><Image src={src} alt={alt} width={1800} height={1125} sizes={i ? "(min-width: 760px) 46vw, 92vw" : "92vw"} /></div><figcaption>{label}</figcaption></figure>)}
+            {p.web.shots.map(([src, label, alt], i) => <figure key={src}><div className="win"><i /><Image src={src} alt={alt} width={p.web.size?.[0] || 1800} height={p.web.size?.[1] || 1125} sizes={i ? "(min-width: 760px) 46vw, 92vw" : "92vw"} /></div><figcaption>{label}</figcaption></figure>)}
           </div>
           <p><small>Real screens with sample data</small></p>
         </section>
