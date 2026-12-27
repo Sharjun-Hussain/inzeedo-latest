@@ -1,3 +1,9 @@
+# Inzeedo website
+
+- Writing or changing a blog article? Read `BLOG-GUIDE.md` first and follow it.
+- No long dashes (U+2013, U+2014) anywhere in text people can read.
+- Do not commit, push or publish unless the owner asks for it.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

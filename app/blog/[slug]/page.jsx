@@ -15,12 +15,12 @@ export async function generateMetadata({ params }) {
   const p = post((await params).slug), m = meta({ title: p.seo, desc: p.desc, path: `/blog/${p.slug}` });
   return { ...m, openGraph: { ...m.openGraph, type: "article", publishedTime: p.date, modifiedTime: p.updated, section: category(p.category)[1] } };
 }
-const TONE = { masjids: "teal", "tax-and-invoices": "blue", erp: "indigo", websites: "violet", "pos-and-billing": "plum" };
+const TONE = { masjids: "teal", "tax-and-invoices": "blue", erp: "indigo", websites: "violet", "pos-and-billing": "plum", "stock-and-barcodes": "indigo" };
 
 export default async function Article({ params }) {
   const p = post((await params).slug), url = `${SITE.url}/blog/${p.slug}`, who = AUTHORS[p.author], cat = category(p.category), sell = page(p.page);
   const org = { "@type": "Organization", "@id": `${SITE.url}/#organization`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/brand/logo-square.png` };
-  const ld = [{ "@type": "BlogPosting", headline: p.title, description: p.desc, url, mainEntityOfPage: url, image: `${SITE.url}/og/blog--${p.slug}`, datePublished: p.date, dateModified: p.updated, inLanguage: "en", articleSection: cat[1], author: who.type === "Person" ? { "@type": "Person", name: who.name, worksFor: org } : org, publisher: org, ...(p.sources && { citation: p.sources.map(([, u]) => u) }) }];
+  const ld = [{ "@type": "BlogPosting", headline: p.title, description: p.desc, url, mainEntityOfPage: url, image: [`${SITE.url}/og/blog--${p.slug}`, ...p.pictures.map((x) => SITE.url + x)], datePublished: p.date, dateModified: p.updated, inLanguage: "en", articleSection: cat[1], author: who.type === "Person" ? { "@type": "Person", name: who.name, worksFor: org } : org, publisher: org, ...(p.sources && { citation: p.sources.map(([, u]) => u) }) }];
   return (
     <Shell tone={TONE[p.category]} trail={[["Blog", "/blog"], [p.title, `/blog/${p.slug}`]]} ld={ld}>
       <article>

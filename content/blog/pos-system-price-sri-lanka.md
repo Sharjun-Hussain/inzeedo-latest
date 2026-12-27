@@ -27,6 +27,10 @@ Ask five companies for a POS system price and you will get five kinds of answer:
 
 This guide puts them side by side. We sell a POS system ourselves, so our own price is here too, clearly marked.
 
+![Inzeedo POS billing screen with grocery items, the bill and the Pay now button](/app/web-pos.webp "The billing screen of our own POS, with sample data.")
+
+Not sure which system to compare? Start with [seven tests to do in the demo](/blog/how-to-choose-pos-system-sri-lanka). Opening a new shop? Here is [the complete list for a grocery](/blog/how-to-start-grocery-shop-sri-lanka).
+
 ## The three ways you can pay
 
 | Way to pay | What we saw advertised | Suits you if |

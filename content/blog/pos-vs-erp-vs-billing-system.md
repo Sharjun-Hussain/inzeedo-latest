@@ -43,6 +43,8 @@ For most shops, no. When a shop owner says "billing system" and a seller says "P
 
 If someone sells you only "billing software", ask one question: *does the stock go down when I sell?* If the answer is no, you will be counting shelves by hand every month.
 
+![Purchase orders with supplier, expected delivery, total and received status](/app/web-purchase.webp "Purchase orders are a typical ERP job that a simple billing program does not do. CoDesk, with sample data.")
+
 ## When a POS is enough
 
 A POS system is the right size when most of these are true:

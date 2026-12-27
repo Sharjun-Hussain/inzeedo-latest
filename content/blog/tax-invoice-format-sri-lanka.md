@@ -35,6 +35,10 @@ Everyone registered for VAT who issues a tax invoice.
 
 Registration is required once your taxable supplies pass LKR 60 million in a year, or LKR 15 million in a quarter. If you are below that and have not registered by choice, this format is not for you.
 
+![VAT limit of 60 million rupees beside the SSCL limit of 36 million rupees](/blog/vat-sscl-limits.webp "Not sure if you must register? We explain both limits.")
+
+Read more in [VAT and SSCL limits in 2026](/blog/vat-registration-threshold-sri-lanka).
+
 ## Every field you need
 
 | Field | What to write |

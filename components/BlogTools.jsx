@@ -45,5 +45,26 @@ function Compare() {
     </Box>
   );
 }
-const ALL = { serial: Serial, compare: Compare };
+
+/* A small calculator: number boxes on top, results below. `rows` returns [label, amount, strong] or one line of text. */
+function Calc({ title, text, fields, rows }) {
+  const [v, setV] = useState(() => Object.fromEntries(fields.map(([k, , d]) => [k, String(d)])));
+  const n = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, Math.max(0, +x || 0)]));
+  return (
+    <Box className="d-calc" title={title} text={text}>
+      <div className="fields">{fields.map(([k, label]) => <label key={k} className="num"><span>{label}</span><input type="number" min="0" step="any" inputMode="decimal" value={v[k]} onChange={(e) => setV({ ...v, [k]: e.target.value })} /></label>)}</div>
+      <div className="sums" aria-live="polite">{rows(n).map((r) => (typeof r === "string" ? <p key={r} className="says">{r}</p> : <p key={r[0]} className={r[2] ? "sum" : undefined}><span>{r[0]}</span><b>{r[1]}</b></p>))}</div>
+    </Box>
+  );
+}
+const pct = (n) => `${(Math.round(n * 10) / 10).toLocaleString("en-US")}%`;
+const Margin = () => <Calc title="Profit on one item" text="Change the numbers and see what you really keep." fields={[["cost", "Your cost (LKR)", 800], ["price", "Selling price (LKR)", 1000], ["off", "Discount (%)", 0]]}
+  rows={({ cost, price, off }) => { const net = price * (1 - Math.min(off, 100) / 100), p = net - cost; return [["You sell at", lkr(net)], ["Profit", lkr(p).replace("LKR -", "- LKR "), true], ["Margin (share of the selling price)", net ? pct(p / net * 100) : "0%"], ["Markup (added to the cost)", cost ? pct(p / cost * 100) : "0%"], ...(p < 0 ? ["You lose money at this price."] : [])]; }} />;
+const Salary = () => <Calc title="EPF and ETF for one employee" text="Use monthly amounts. Overtime is kept apart, because EPF is not counted on it." fields={[["basic", "Basic salary (LKR)", 50000], ["extra", "Allowances that count (LKR)", 10000], ["ot", "Overtime (LKR)", 5000]]}
+  rows={({ basic, extra, ot }) => { const e = basic + extra; return [["Earnings for EPF and ETF", lkr(e)], ["EPF taken from the employee, 8%", lkr(e * .08)], ["EPF paid by you, 12%", lkr(e * .12)], ["ETF paid by you, 3%", lkr(e * .03)], ["Employee receives", lkr(e * .92 + ot), true], ["Total cost to you", lkr(e * 1.15 + ot), true], "Income tax, loans, no-pay days and other deductions are not included."]; }} />;
+const Gateway = () => <Calc title="What a month of card payments costs" text="Local Visa and Mastercard, at the rates each company showed in December 2026." fields={[["sales", "Online card sales in a month (LKR)", 150000]]}
+  rows={({ sales }) => [["PayHere Lite, 3.30%", sales > 200000 ? "Over the limit" : lkr(sales * .033)], ["PayHere Plus, 2.99% and LKR 3,990", sales > 3000000 ? "Over the limit" : lkr(sales * .0299 + 3990)], ["PayHere Premium, 2.69% and LKR 9,990", lkr(sales * .0269 + 9990)], ["WEBXPAY Starter, 3.80% and LKR 10,000 a year", lkr(sales * .038 + 10000 / 12)], "Setup fees, taxes on the fees and foreign cards are not included. Ask for a written quote before you sign."]} />;
+const Reorder = () => <Calc title="When should you order again?" text="Your reorder level for one item." fields={[["day", "Sold in a day", 6], ["wait", "Days until delivery", 5], ["safe", "Extra days to be safe", 2]]}
+  rows={({ day, wait, safe }) => [["Used while you wait", `${Math.ceil(day * wait)} pieces`], ["Safety stock", `${Math.ceil(day * safe)} pieces`], ["Order when you have", `${Math.ceil(day * (wait + safe))} left`, true]]} />;
+const ALL = { serial: Serial, compare: Compare, margin: Margin, salary: Salary, gateway: Gateway, reorder: Reorder };
 export default function Tool({ id }) { const T = ALL[id]; return <T />; }

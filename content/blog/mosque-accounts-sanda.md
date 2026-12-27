@@ -40,6 +40,8 @@ Three small rules make it work:
 - **Give a receipt every time**, even for a small amount.
 - **Remind kindly and privately.** A quiet message is better than a list on the notice board. Some families are having a hard year.
 
+![Masjid Ledger dashboard on a computer with collections and members](/app/masjid-web-dashboard.webp "Masjid Ledger, our own system, with sample data.")
+
 ## 3. Write down what each gift is for
 
 When somebody gives money, write the purpose in the same line: general expenses, building, Zakat, Sadaqah, Waqf, or something specific such as a new carpet.

@@ -45,6 +45,10 @@ Many buyers compare only the first part. A cheap licence with expensive setup ca
 
 We make CoDesk, so read the last row with that in mind. If you have your own IT person and enjoy building things, ERPNext is a serious option.
 
+![CoDesk dashboard with revenue, sales, pending invoices, low stock and expiring items](/app/web-home.webp "The start page of CoDesk, our own ERP, with sample data.")
+
+For a closer look at two famous names and ours, read [Odoo, ERPNext or a local ERP](/blog/odoo-vs-erpnext-vs-codesk).
+
 ## What to look for in Sri Lanka
 
 - **Tax invoices in the current format.** The rules changed in October 2026. We wrote about [every field you need](/blog/tax-invoice-format-sri-lanka).

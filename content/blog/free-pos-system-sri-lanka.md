@@ -34,6 +34,8 @@ Sometimes it can. Let’s look at when.
 
 The first three are honest choices. The last one is not free at all. You are giving an unknown person’s program a place next to your sales, your customers’ phone numbers and maybe your bank login.
 
+![POS screen with the current order on the left and a grid of items on the right](/app/web-pos-cards.webp "A paid POS screen for comparison. This is ours, with sample data.")
+
 ## When free is enough
 
 - You have one counter and one or two people.

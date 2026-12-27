@@ -54,6 +54,10 @@ A **1D scanner** reads the striped barcode on a biscuit packet. A **2D scanner**
 
 You might expect 2D to cost much more. In the prices we checked, a basic wired 2D scanner costs about the same as a 1D one. So unless you get a very good offer on a 1D model, buy the 2D.
 
+![Barcode label screen with three products selected and label size options](/app/web-barcode.webp "For goods without a barcode, print your own labels. Our own system, with sample data.")
+
+Factory barcode or your own? We explain [how to get a barcode number](/blog/how-to-get-barcode-for-product-sri-lanka). Phone shops should also read [how to record IMEI numbers](/blog/phone-shop-imei-records).
+
 ## Wired, wireless or counter-top?
 
 - **Wired** is the simple choice. There is no battery to charge, and nobody carries it away from the counter.

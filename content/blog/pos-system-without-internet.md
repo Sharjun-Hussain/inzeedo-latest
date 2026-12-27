@@ -44,6 +44,10 @@ Sellers often say "works offline" for both. So test it. Try it on this small cou
 
 Card machines are separate from your POS. Many have a SIM card inside, so they may keep working when your Wi-Fi does not. Ask your bank which kind you have.
 
+![POS screen that shows Online beside the open shift, with an order and a grid of items](/app/web-pos-cards.webp "Look for a sign like “Online” at the top of the screen. It tells the cashier what is happening. Our own POS, with sample data.")
+
+In a restaurant the kitchen has to keep getting orders too. See [how KOT and BOT tickets work](/blog/restaurant-kot-system-sri-lanka).
+
 ## Now the power
 
 Internet is half the problem. For power cuts, put these on a UPS:

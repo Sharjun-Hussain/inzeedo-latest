@@ -46,6 +46,10 @@ The low end usually means a ready-made template with your logo and text. That is
 
 **Maintenance.** Updates, backups and small changes. Ask what is included and what a small change costs after that.
 
+![A payment goes from the customer to the gateway and then to your bank](/blog/gateway-steps.webp "An online store also pays a small fee on each card sale.")
+
+We compared the [payment gateway fees in Sri Lanka](/blog/payment-gateway-sri-lanka), and wrote about [selling on Daraz](/blog/how-to-sell-on-daraz-sri-lanka) from a real shop.
+
 ## Taking payments online
 
 To accept cards you need a payment gateway, and it takes a share of each sale. PayHere, for example, lists a plan with no monthly fee and 3.30% for each payment. On a LKR 5,000 order that is LKR 165.
