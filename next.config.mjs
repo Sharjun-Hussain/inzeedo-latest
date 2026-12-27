@@ -2,7 +2,7 @@
 const MOVED = {
   "/mosque-accounting-book": "/e-mosque", "/erp-system": "/codesk", "/products/erp": "/codesk", "/billing-system": "/pos-system", "/work": "/portfolio", "/case-studies": "/portfolio",
   "/case-studies/ivtc-campus": "/portfolio/ivtc-campus", "/case-studies/jannah-marketing": "/portfolio/jannah-marketing",
-  "/team": "/about", "/community": "/about", "/ecommerce": "/web-development/ecommerce", "/locations/:hub(eastern-province|kalmunai|ampara|batticaloa)": "/locations#:hub",
+  "/team": "/about", "/community": "/about", "/ecommerce": "/web-development/ecommerce", "/locations/eastern-province": "/locations",
 };
 /** @type {import('next').NextConfig} */
 export default {
