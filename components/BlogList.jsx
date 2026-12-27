@@ -7,7 +7,8 @@ export default function BlogList({ posts, cats, here }) {
   const [q, setQ] = useState(""), words = q.toLowerCase().split(/\s+/).filter(Boolean);
   const found = posts.filter((p) => { const t = `${p.title} ${p.excerpt} ${p.catName}`.toLowerCase(); return words.every((w) => t.includes(w)); });
   return (
-    <section className="blog-list" aria-label="Articles">
+    <section className="blog-list" aria-labelledby="articles-h">
+      <h2 className="sr" id="articles-h">Articles</h2>
       <div className="blog-bar">
         <nav className="choice big-choice" aria-label="Categories">
           <a href="/blog" aria-current={here ? undefined : "page"}>All</a>

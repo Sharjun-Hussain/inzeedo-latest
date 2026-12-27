@@ -2,7 +2,7 @@ import Shell from "@/components/Shell";
 import { PriceList } from "@/components/Demos";
 import { ask, meta } from "@/lib/site";
 
-export const metadata = meta({ title: "POS, Website and Software Prices in Sri Lanka", desc: "Clear one-time prices in rupees: POS system LKR 150,000, website from LKR 120,000, online store from LKR 140,000, inventory, invoicing and mosque software.", path: "/pricing" });
+export const metadata = meta({ title: "POS, Website and Software Prices in Sri Lanka", desc: "Clear one-time prices in rupees: POS system LKR 150,000, website from LKR 120,000, online store from LKR 140,000, plus inventory and invoicing.", path: "/pricing" });
 const FAQ = [
   ["Are these monthly prices?", "No. Everything in the list is paid once. Websites and online stores also have a yearly charge for maintenance and the domain name."],
   ["What is not included?", "Printers, scanners, computers and other hardware. For online stores, connecting a payment gateway is quoted separately."],

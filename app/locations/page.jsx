@@ -3,7 +3,7 @@ import IslandMap from "@/components/IslandMap";
 import { PLACES, PROVINCES } from "@/lib/places";
 import { SITE, ask, meta } from "@/lib/site";
 
-export const metadata = meta({ title: "Software and POS Support Across Sri Lanka", desc: "Inzeedo sets up POS, ERP and custom software on site in the Eastern Province and Colombo, and online in Kandy, Jaffna, Kurunegala, Galle and every other district.", path: "/locations" });
+export const metadata = meta({ title: "Software and POS Support Across Sri Lanka", desc: "Inzeedo sets up POS, ERP and custom software at your place in the Eastern Province and Colombo, and online in every other district.", path: "/locations" });
 const row = (p) => [p.slug, p.area, p.short, p.near || p.towns.map((t) => t[0]).join(", "), p.name];
 const AREAS = [...PLACES.map(row), ["worldwide", "Outside Sri Lanka", "Websites, custom software and apps for clients abroad, in English.", "Remote work, wherever you are"]];
 

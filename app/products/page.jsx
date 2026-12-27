@@ -4,7 +4,7 @@ import { StarPattern, Building } from "@/components/Drawings";
 import { kind, lkr } from "@/lib/pages";
 import { meta } from "@/lib/site";
 
-export const metadata = meta({ title: "Software Products: POS, Billing, ERP and More", desc: "Software products made by Inzeedo in Sri Lanka: Inzeedo POS for billing, CoDesk ERP, inventory, invoicing, e-Mosque for masjids, and QPro for Gulf contractors.", path: "/products" });
+export const metadata = meta({ title: "Software Products: POS, Billing, ERP and More", desc: "Software made by Inzeedo in Sri Lanka: Inzeedo POS for billing, CoDesk ERP, inventory, invoicing, e-Mosque for masjids, and QPro for Gulf contractors.", path: "/products" });
 
 const ART = {
   codesk: <Win src="customers" />, "pos-system": <Win src="pos" />,

@@ -21,7 +21,7 @@ export default function Footer({ cta = true }) {
         </div>
       )}
       <nav className="end-cols" aria-label="All pages">
-        {COLS.map(([t, l]) => <div key={t}><h3>{t}</h3><ul>{l.map(([n, h]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></div>)}
+        {COLS.map(([t, l]) => <div key={t}><p className="col-h">{t}</p><ul>{l.map(([n, h]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></div>)}
       </nav>
       <div className="foot">
         <p>© {new Date().getFullYear()} Inzeedo (Pvt) Ltd, {SITE.address.city}, Sri Lanka</p>

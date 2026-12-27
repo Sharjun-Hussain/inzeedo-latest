@@ -20,7 +20,7 @@ faq:
 sources:
   - ["LK Domain Registry, fees and payments", "https://www.domains.lk"]
   - ["PayHere, fees", "https://www.payhere.lk/fees"]
-  - ["Website price guide, Lanka Websites", "https://lankawebsites.com/blog/how-much-does-a-website-cost-in-sri-lanka-a-complete-guide/"]
+  - ["Website price guide, Lanka Websites", "https://lankawebsites.com/blog/how-much-does-a-website-cost-in-sri-lanka-a-complete-guide"]
 related: [pos-system-price-sri-lanka, erp-system-price-sri-lanka]
 ---
 You can get a website in Sri Lanka for LKR 35,000. You can also pay many times that. Both can be fair prices, because they are not the same thing.
