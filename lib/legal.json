@@ -1,0 +1,900 @@
+{
+ "privacy": [
+  [
+   "h2",
+   "1. Introduction"
+  ],
+  [
+   "p",
+   "Inzeedo (PVT) Ltd (\"Inzeedo,\" \"we,\" \"our,\" or \"us\") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website <a href=\"https://www.inzeedo.lk\">inzeedo.lk</a> and engage our enterprise software, POS systems, inventory management software, and custom digital services."
+  ],
+  [
+   "p",
+   "Please read this policy carefully. If you do not agree with the terms outlined here, please discontinue accessing our site and services."
+  ],
+  [
+   "h2",
+   "2. Information We Collect"
+  ],
+  [
+   "p",
+   "We collect information that you voluntarily provide to us when contacting us, requesting software demonstrations, or contracting our development services:"
+  ],
+  [
+   "p",
+   "Personal Identifiers"
+  ],
+  [
+   "p",
+   "Name, business name, official email address, phone number, and physical office location supplied during quotes or consultation requests."
+  ],
+  [
+   "p",
+   "System Diagnostics"
+  ],
+  [
+   "p",
+   "Browser type, device telemetry, access times, IP addresses, and referring URLs collected to monitor server uptime and page performance."
+  ],
+  [
+   "p",
+   "Communication Logs"
+  ],
+  [
+   "p",
+   "Messages, specifications, inquiry notes, and feedback shared through WhatsApp chat channels or support ticket forms."
+  ],
+  [
+   "p",
+   "Business Project Data"
+  ],
+  [
+   "p",
+   "Workflow requirements, product catalogs, and transactional schemas explicitly provided for custom software implementation."
+  ],
+  [
+   "h2",
+   "3. How We Use Your Information"
+  ],
+  [
+   "p",
+   "We process collected data solely for valid business operations:"
+  ],
+  [
+   "li",
+   "To prepare customized software proposals, contracts, and implementation timelines."
+  ],
+  [
+   "li",
+   "To deploy, license, and maintain your POS, ERP, or web infrastructure."
+  ],
+  [
+   "li",
+   "To provide ongoing technical support, software bug resolution, and staff training."
+  ],
+  [
+   "li",
+   "To dispatch essential system updates, invoices, and service renewal notices."
+  ],
+  [
+   "li",
+   "To continuously monitor and enhance security, load latency, and user experience."
+  ],
+  [
+   "p",
+   "We never sell, rent, or trade your personal or business records to third-party data brokers or advertisers."
+  ],
+  [
+   "h2",
+   "4. Disclosure of Your Information"
+  ],
+  [
+   "p",
+   "We only share information under strict criteria and minimum necessary exposure:"
+  ],
+  [
+   "li",
+   "<strong>By Legal Requirement:</strong> When legally mandated to comply with Sri Lankan judicial orders, regulations, or law enforcement warrants."
+  ],
+  [
+   "li",
+   "<strong>Authorized Service Providers:</strong> Trusted infrastructure providers (e.g., secure cloud hosting, payment gateways, automated transactional emailers) under legally binding confidentiality agreements."
+  ],
+  [
+   "h2",
+   "5. Cookies &amp; Tracking Technologies"
+  ],
+  [
+   "p",
+   "Our website uses performance and essential session cookies to remember preferences, analyze web traffic, and optimize site speed."
+  ],
+  [
+   "p",
+   "You can configure your browser to decline or block cookies; however, certain interactive web features (such as quote calculation forms or client portals) may operate with reduced functionality."
+  ],
+  [
+   "h2",
+   "6. Data Security &amp; Storage"
+  ],
+  [
+   "p",
+   "We enforce modern industry security safeguards across all our servers and client portals:"
+  ],
+  [
+   "li",
+   "End-to-end data encryption in transit via <strong>HTTPS &amp; TLS 1.3</strong>."
+  ],
+  [
+   "li",
+   "Multi-factor authentication (MFA) and strict role-based access controls for backend repositories."
+  ],
+  [
+   "li",
+   "Regular automated cloud backups and threat isolation monitoring."
+  ],
+  [
+   "h2",
+   "7. GDPR &amp; Data Subject Rights"
+  ],
+  [
+   "p",
+   "Regardless of location, we respect user privacy rights and provide the following controls upon request:"
+  ],
+  [
+   "li",
+   "<strong>Right to Access:</strong> Request a full copy of the personal data we store about you."
+  ],
+  [
+   "li",
+   "<strong>Right to Rectification:</strong> Request correction of inaccurate or incomplete records."
+  ],
+  [
+   "li",
+   "<strong>Right to Erasure:</strong> Request permanent deletion of your profile and contact records from our active databases."
+  ],
+  [
+   "li",
+   "<strong>Right to Object &amp; Restrict:</strong> Object to processing or withdraw marketing consent at any time."
+  ],
+  [
+   "h2",
+   "8. Mobile Apps &amp; Sister Products"
+  ],
+  [
+   "p",
+   "For privacy policies specifically governing our mobile applications published on the Google Play Store (such as our <strong>Ledger LK</strong> financial bookkeeping app), please consult the dedicated app privacy policy:"
+  ],
+  [
+   "p",
+   "<a href=\"/privacy-policy/ledger-lk\">View Ledger LK Mobile Privacy Policy</a>"
+  ],
+  [
+   "h2",
+   "9. Contact Us"
+  ],
+  [
+   "p",
+   "For privacy inquiries, data subject access requests, or policy questions, reach out directly to our engineering and administrative team:"
+  ],
+  [
+   "p",
+   "<strong>Organization:</strong> Inzeedo (PVT) Ltd"
+  ],
+  [
+   "p",
+   "<strong>Website:</strong> <a href=\"https://www.inzeedo.lk\">https://www.inzeedo.lk</a>"
+  ],
+  [
+   "p",
+   "<strong>Email:</strong> <a href=\"mailto:hello@inzeedo.lk\">hello@inzeedo.lk</a> / <a href=\"mailto:info@inzeedo.lk\">info@inzeedo.lk</a>"
+  ],
+  [
+   "p",
+   "<strong>Headquarters:</strong> 670/A, Ahamed Road, Sainthamaruthu, Eastern Province, Sri Lanka (serving Sri Lanka &amp; worldwide)"
+  ]
+ ],
+ "terms": [
+  [
+   "h2",
+   "1. Acceptance of Terms"
+  ],
+  [
+   "p",
+   "Welcome to Inzeedo (\"Company\", \"we\", \"our\", \"us\"). These Terms of Service (\"Terms\") constitute a legally binding agreement governing your access to and use of our website located at inzeedo.lk (the \"Site\"), as well as any services, content, and features offered by us (collectively, the \"Services\"). By accessing the Site or engaging our Services, you acknowledge that you have read, understood, and agree to be bound by these Terms. If you do not agree with any part of these terms, you are prohibited from using our Site and Services."
+  ],
+  [
+   "h2",
+   "2. Description of Services"
+  ],
+  [
+   "p",
+   "We provide a comprehensive suite of digital services and products, including but not limited to custom software, website, online store and mobile app development, system integration, and our own software products. The precise scope, deliverables, timelines, milestones, and fees for any project or product purchase will be exclusively detailed in a formal Proposal, Statement of Work (\"SOW\"), or Product License Agreement. The SOW or Agreement, once signed or accepted, will be considered an integral part of these Terms."
+  ],
+  [
+   "h2",
+   "3. User Conduct and Responsibilities"
+  ],
+  [
+   "p",
+   "As a user of our Site or a Client engaging our Services, you agree to:"
+  ],
+  [
+   "li",
+   "Provide accurate, current, and complete information as requested."
+  ],
+  [
+   "li",
+   "Provide all necessary materials (e.g., content, images, branding guidelines) and feedback in a timely manner to facilitate project progression."
+  ],
+  [
+   "li",
+   "Ensure that any materials you provide do not infringe upon the intellectual property rights or any other rights of a third party."
+  ],
+  [
+   "li",
+   "Not use our Site or Services for any illegal or unauthorized purpose."
+  ],
+  [
+   "h2",
+   "4. Intellectual Property Rights"
+  ],
+  [
+   "p",
+   "<strong>Our Intellectual Property:</strong> All content, trademarks, logos, and software on this Site are the exclusive property of Inzeedo. You may not use, copy, reproduce, or distribute any of our intellectual property without our express written permission. We retain ownership of all pre-existing materials, know-how, and proprietary tools used in the course of providing our Services."
+  ],
+  [
+   "p",
+   "<strong>Client Deliverables:</strong> Upon our receipt of full and final payment for a project, the Client is granted full ownership rights to the final, delivered work product as specified in the SOW. We retain a perpetual, non-exclusive, worldwide license to display the work in our portfolio, marketing materials, and for promotional purposes, unless a separate Non-Disclosure Agreement (NDA) is executed."
+  ],
+  [
+   "h2",
+   "5. Fees, Payment, and Invoicing"
+  ],
+  [
+   "p",
+   "All fees and payment schedules will be detailed in the SOW. Projects typically require an initial deposit before work commences. Invoices are due upon receipt unless otherwise specified. We reserve the right to suspend work or withhold deliverables for overdue accounts. Late payments may be subject to a service charge of 1.5% per month or the maximum amount permitted by law."
+  ],
+  [
+   "h2",
+   "6. Confidentiality"
+  ],
+  [
+   "p",
+   "Both Inzeedo and the Client agree to maintain the confidentiality of all proprietary or sensitive information disclosed during the course of the project. This obligation extends beyond the termination of our engagement."
+  ],
+  [
+   "h2",
+   "7. Disclaimers and Limitation of Liability"
+  ],
+  [
+   "p",
+   "Our Services are provided \"as is\" and \"as available\" without any warranties, express or implied. While we employ professional skill and care, we do not guarantee that our Services will result in specific business outcomes (e.g., increased profits, search engine rankings, or customer acquisition). To the fullest extent permitted by law, Inzeedo shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenues, whether incurred directly or indirectly, arising from your use of our Services."
+  ],
+  [
+   "p",
+   "Our total liability for any claim arising from our Services shall not exceed the total fees paid by the Client to Inzeedo for the specific project from which the claim arises."
+  ],
+  [
+   "h2",
+   "8. Indemnification"
+  ],
+  [
+   "p",
+   "You agree to indemnify, defend, and hold harmless Inzeedo, its directors, employees, and agents from and against any and all claims, damages, losses, liabilities, costs, and expenses (including reasonable attorneys' fees) arising out of or related to your breach of these Terms or your provision of content that infringes upon third-party rights."
+  ],
+  [
+   "h2",
+   "9. Term and Termination"
+  ],
+  [
+   "p",
+   "Either party may terminate a project agreement with 30 days written notice. In the event of termination by the Client, the Client agrees to pay for all work completed up to the date of termination. Inzeedo may terminate an agreement immediately if the Client breaches these Terms or fails to make payments as scheduled."
+  ],
+  [
+   "h2",
+   "10. Governing Law and Dispute Resolution"
+  ],
+  [
+   "p",
+   "These Terms shall be governed by and construed in accordance with the laws of the Democratic Socialist Republic of Sri Lanka. The parties agree to first attempt to resolve any dispute through good-faith negotiation. If a resolution cannot be reached, the dispute shall be submitted to the exclusive jurisdiction of the courts located in Sri Lanka."
+  ],
+  [
+   "h2",
+   "11. Miscellaneous Provisions"
+  ],
+  [
+   "p",
+   "<strong>Entire Agreement:</strong> These Terms, along with any executed SOW, constitute the entire agreement between you and Inzeedo."
+  ],
+  [
+   "p",
+   "<strong>Severability:</strong> If any provision of these Terms is found to be unenforceable or invalid, that provision will be limited or eliminated to the minimum extent necessary so that the Terms will otherwise remain in full force and effect."
+  ],
+  [
+   "p",
+   "<strong>Assignment:</strong> You may not assign your rights or obligations under these Terms without our prior written consent."
+  ],
+  [
+   "h2",
+   "12. Contact Us"
+  ],
+  [
+   "p",
+   "For any questions regarding these Terms of Service, please contact us:"
+  ],
+  [
+   "p",
+   "<strong>Email:</strong> <a href=\"mailto:hello@inzeedo.lk\">hello@inzeedo.lk</a>"
+  ],
+  [
+   "p",
+   "<strong>Location:</strong> Sainthamaruthu, Sri Lanka"
+  ]
+ ],
+ "ledgerPrivacy": [
+  [
+   "h2",
+   "1. Introduction &amp; Overview"
+  ],
+  [
+   "p",
+   "Welcome to <strong>Ledger LK</strong>, a mobile bookkeeping and credit ledger application developed and operated by <strong>Inzeedo (PVT) Ltd</strong> (official company portal: <a href=\"https://www.inzeedo.lk\">https://www.inzeedo.lk</a> )."
+  ],
+  [
+   "p",
+   "Ledger LK empowers micro, small, and medium businesses, retail store owners, and field sales merchants throughout Sri Lanka to record daily customer credit accounts (கடன் கணக்கு / ණය පොත), track cash inflow/outflows, manage debtor due dates, and generate automated balance summaries right from their mobile smartphones."
+  ],
+  [
+   "p",
+   "This Privacy Policy explains how our mobile application collects, uses, encrypts, and handles user information in full compliance with the <strong>Google Play Developer Policies</strong> and applicable data protection laws."
+  ],
+  [
+   "h2",
+   "2. Information We Collect"
+  ],
+  [
+   "p",
+   "To provide core financial ledger features, Ledger LK may collect and process the following categories of information:"
+  ],
+  [
+   "p",
+   "Account &amp; Profile Information"
+  ],
+  [
+   "p",
+   "Business name, user name, phone number, and optional email address used exclusively for user authentication, password resets, and cloud backup identity."
+  ],
+  [
+   "p",
+   "Ledger &amp; Financial Entries"
+  ],
+  [
+   "p",
+   "Customer and supplier names, credit balances, payment notes, due dates, transaction amounts, and timestamps entered by you. This data belongs exclusively to you."
+  ],
+  [
+   "p",
+   "Contacts Information (Optional)"
+  ],
+  [
+   "p",
+   "With your explicit in-app consent, you may pick a customer or supplier directly from your phone address book to avoid typing numbers manually. We <strong>never</strong> upload your full address book to external servers."
+  ],
+  [
+   "p",
+   "Device &amp; Performance Telemetry"
+  ],
+  [
+   "p",
+   "Anonymous crash reports, app performance logs, and device OS specifications collected via Google Play Services to troubleshoot bugs and improve app reliability."
+  ],
+  [
+   "h2",
+   "3. Device Permissions &amp; Why We Request Them"
+  ],
+  [
+   "p",
+   "Ledger LK adheres strictly to Android's principle of least privilege. We only request permissions necessary for core app features:"
+  ],
+  [
+   "li",
+   "<strong>Internet Access &amp; Network State:</strong> To sync encrypted ledger transactions with your secure cloud backup and authenticate your login."
+  ],
+  [
+   "li",
+   "<strong>Read Contacts (READ_CONTACTS - Optional):</strong> Only requested when you choose to import a contact directly into a ledger card. You can decline this permission and manually type customer details anytime."
+  ],
+  [
+   "li",
+   "<strong>Storage / Media Files (Optional):</strong> Required when you choose to attach receipt photos or download and export accounting PDF statements to your phone storage."
+  ],
+  [
+   "li",
+   "<strong>Notifications (POST_NOTIFICATIONS - Optional):</strong> Used to deliver timely payment due reminders and cloud backup completion alerts."
+  ],
+  [
+   "h2",
+   "4. How We Use Your Information"
+  ],
+  [
+   "p",
+   "We use your information exclusively for functional purposes:"
+  ],
+  [
+   "li",
+   "To maintain your digital ledgers, compute customer credit totals, and format accounting reports."
+  ],
+  [
+   "li",
+   "To securely synchronize and restore your ledger records whenever you switch mobile devices."
+  ],
+  [
+   "li",
+   "To format WhatsApp and SMS payment reminders that you voluntarily initiate to your customers."
+  ],
+  [
+   "li",
+   "To troubleshoot application stability and provide prompt customer assistance."
+  ],
+  [
+   "p",
+   "We DO NOT sell, rent, monetize, or trade your personal or financial data to advertisers, lenders, or data aggregators."
+  ],
+  [
+   "h2",
+   "5. Data Security &amp; Storage"
+  ],
+  [
+   "p",
+   "Security is foundational to how Inzeedo builds enterprise and financial software:"
+  ],
+  [
+   "li",
+   "All network communication between the Ledger LK app and backend APIs is encrypted using <strong>HTTPS with TLS 1.3</strong>."
+  ],
+  [
+   "li",
+   "Stored credentials and critical tokens are hashed and encrypted at rest with industry-standard cryptographic algorithms."
+  ],
+  [
+   "li",
+   "Access to backend infrastructure is restricted strictly to authorized engineers with multi-factor authentication and strict access logs."
+  ],
+  [
+   "h2",
+   "6. Third-Party Service Providers"
+  ],
+  [
+   "p",
+   "Ledger LK integrates trusted, industry-standard Google SDKs strictly for core operations:"
+  ],
+  [
+   "li",
+   "<strong>Google Play Services:</strong> Core application services, authentication, and secure app distribution."
+  ],
+  [
+   "li",
+   "<strong>Firebase Crashlytics &amp; Analytics:</strong> Anonymous crash reporting and performance metrics to detect unexpected app termination."
+  ],
+  [
+   "p",
+   "These services process data according to Google's strict developer privacy standards and do not track users across unassociated apps."
+  ],
+  [
+   "h2",
+   "7. Data Retention &amp; Account Deletion Policy"
+  ],
+  [
+   "p",
+   "In full compliance with Google Play's <strong>Account Deletion and Data Safety Requirements</strong>, you have absolute ownership of your data:"
+  ],
+  [
+   "li",
+   "<strong>Data Retention:</strong> We store your business ledgers as long as your account remains active to provide seamless access across backups."
+  ],
+  [
+   "li",
+   "<strong>Account &amp; Data Deletion:</strong> You can request complete and permanent deletion of your account and all associated transactional data at any time."
+  ],
+  [
+   "p",
+   "How to Request Immediate Account &amp; Data Deletion:"
+  ],
+  [
+   "p",
+   "Send an email from your registered email address or provide your registered phone number to <a href=\"mailto:support@inzeedo.lk\">support@inzeedo.lk</a> or <a href=\"mailto:hello@inzeedo.lk\">hello@inzeedo.lk</a> with the subject line: Ledger LK - Account Deletion Request. You can also submit your request instantly through our <a href=\"/privacy-policy/ledger-lk/account-deletion\">online account-deletion form</a> (no login required)."
+  ],
+  [
+   "p",
+   "Upon verification, all customer ledgers, financial records, and personal profile details will be permanently purged from our active databases and backup cycles within 30 days."
+  ],
+  [
+   "h2",
+   "8. Children's Privacy"
+  ],
+  [
+   "p",
+   "Ledger LK is a commercial accounting and debt tracking tool designed specifically for business professionals, merchants, and adults aged 18 and older. We do not knowingly solicit or collect personal information from individuals under the age of 13 (or under 16 in applicable jurisdictions). If we become aware that information was mistakenly collected from a minor, we will delete it promptly."
+  ],
+  [
+   "h2",
+   "9. Contact Us"
+  ],
+  [
+   "p",
+   "If you have any questions, feedback, or requests regarding this Privacy Policy or your data rights, please contact our team:"
+  ],
+  [
+   "p",
+   "<strong>Organization:</strong> Inzeedo (PVT) Ltd"
+  ],
+  [
+   "p",
+   "<strong>Application:</strong> Ledger LK"
+  ],
+  [
+   "p",
+   "<strong>Website:</strong> <a href=\"https://www.inzeedo.lk\">https://www.inzeedo.lk</a>"
+  ],
+  [
+   "p",
+   "<strong>Email:</strong> <a href=\"mailto:hello@inzeedo.lk\">hello@inzeedo.lk</a> / <a href=\"mailto:support@inzeedo.lk\">support@inzeedo.lk</a>"
+  ],
+  [
+   "p",
+   "<strong>Address:</strong> 670/A, Ahamed Road, Sainthamaruthu, Eastern Province, Sri Lanka"
+  ],
+  [
+   "p",
+   "Related: <a href=\"/terms/ledger-lk\">Terms &amp; Conditions</a> • <a href=\"/privacy-policy/ledger-lk/account-deletion\">Delete My Account</a> ); }"
+  ]
+ ],
+ "ledgerDelete": [
+  [
+   "h2",
+   "1. What Gets Deleted"
+  ],
+  [
+   "p",
+   "When your deletion request is approved and processed, the following data is <strong>permanently and irreversibly deleted</strong> from our active databases:"
+  ],
+  [
+   "li",
+   "Shop profile and business settings"
+  ],
+  [
+   "li",
+   "All user accounts linked to the shop"
+  ],
+  [
+   "li",
+   "Customers and their credit ledgers"
+  ],
+  [
+   "li",
+   "Loans and repayment records"
+  ],
+  [
+   "li",
+   "Sales, payment and expense transactions"
+  ],
+  [
+   "li",
+   "Cheques and cheque reminders"
+  ],
+  [
+   "li",
+   "Payment reminders and notification history"
+  ],
+  [
+   "p",
+   "<strong>Warning:</strong> deletion is permanent. Export any ledgers or reports you need before submitting a request — deleted data cannot be recovered."
+  ],
+  [
+   "h2",
+   "2. Option A — Delete Inside the App (Fastest)"
+  ],
+  [
+   "p",
+   "If you still have access to the LedgerLK app on your phone:"
+  ],
+  [
+   "li",
+   "Open LedgerLK and log in to your shop account."
+  ],
+  [
+   "li",
+   "Go to Settings (gear icon)."
+  ],
+  [
+   "li",
+   "Tap “Delete Account” at the bottom of the screen."
+  ],
+  [
+   "li",
+   "Confirm the warning dialog. Your account is queued for deletion immediately."
+  ],
+  [
+   "h2",
+   "3. Option B — Request Deletion Online"
+  ],
+  [
+   "form",
+   ""
+  ],
+  [
+   "h2",
+   "4. Option C — Request by Email"
+  ],
+  [
+   "p",
+   "Prefer email? Send a message from your <strong>registered email address</strong> (or include your registered phone number) to:"
+  ],
+  [
+   "p",
+   "<a href=\"mailto:support@inzeedo.lk?subject=Delete%20my%20LedgerLK%20account\">support@inzeedo.lk</a>"
+  ],
+  [
+   "p",
+   "Subject: Delete my LedgerLK account"
+  ],
+  [
+   "p",
+   "Include your shop name and registered phone number so we can verify ownership."
+  ],
+  [
+   "h2",
+   "5. How Long It Takes"
+  ],
+  [
+   "li",
+   "<strong>Verification:</strong> we confirm you own the account (via SMS or email) within 2 business days."
+  ],
+  [
+   "li",
+   "<strong>Deletion:</strong> all data listed above is permanently deleted within <strong>7 days</strong> of verification."
+  ],
+  [
+   "li",
+   "<strong>Confirmation:</strong> you receive a final confirmation by SMS or email once deletion is complete."
+  ],
+  [
+   "p",
+   "Anonymized, aggregated statistics that cannot identify you or your business (e.g. total transaction counts) may be retained for analytics. This data can never be linked back to you."
+  ]
+ ],
+ "ledgerTerms": [
+  [
+   "h2",
+   "1. Introduction &amp; Acceptance"
+  ],
+  [
+   "p",
+   "Welcome to <strong>Ledger LK</strong>, a mobile bookkeeping and credit ledger application developed and operated by <strong>Inzeedo (PVT) Ltd</strong> (“Inzeedo”, “we”, “us”). These Terms &amp; Conditions (“Terms”) constitute a legally binding agreement between you and Inzeedo governing your use of the Ledger LK app."
+  ],
+  [
+   "p",
+   "By downloading, installing, registering, or using Ledger LK, you confirm that you have read, understood, and agree to these Terms as well as our <a href=\"/privacy-policy/ledger-lk\">Privacy Policy</a>. If you do not agree, do not use the app."
+  ],
+  [
+   "p",
+   "Ledger LK is intended for business owners and adults aged 18 and older. By using the app, you confirm you meet this requirement."
+  ],
+  [
+   "h2",
+   "2. The Service"
+  ],
+  [
+   "p",
+   "Ledger LK helps micro, small, and medium businesses across Sri Lanka record daily customer credit accounts (கடன் கணக்கு / ණය පොත), track cash inflows and outflows, manage debtor due dates, and generate balance summaries from a mobile phone."
+  ],
+  [
+   "p",
+   "<strong>Important:</strong> Ledger LK is a record-keeping tool only. It is <strong>not</strong> a bank, lender, payment processor, or licensed financial institution, and nothing in the app constitutes financial, legal, or tax advice. Always consult a qualified professional for such matters."
+  ],
+  [
+   "h2",
+   "3. Accounts &amp; Your Responsibilities"
+  ],
+  [
+   "p",
+   "To use Ledger LK, you agree to:"
+  ],
+  [
+   "li",
+   "Provide accurate business details (shop name, phone number) when registering, and keep them up to date."
+  ],
+  [
+   "li",
+   "Keep your login credentials and OTP codes confidential. You are responsible for all activity under your account."
+  ],
+  [
+   "li",
+   "Secure your own device with a screen lock, and log out on shared devices."
+  ],
+  [
+   "li",
+   "Ensure the ledger entries you record are accurate and lawful — you remain responsible for the correctness of your own books."
+  ],
+  [
+   "li",
+   "Notify us immediately at <a href=\"mailto:support@inzeedo.lk\">support@inzeedo.lk</a> if you suspect unauthorized access to your account."
+  ],
+  [
+   "h2",
+   "4. Acceptable Use"
+  ],
+  [
+   "p",
+   "You agree <strong>not</strong> to:"
+  ],
+  [
+   "li",
+   "Use the app for any unlawful purpose, fraud, money laundering, or recording of illegal transactions."
+  ],
+  [
+   "li",
+   "Attempt to hack, disrupt, reverse-engineer, or gain unauthorized access to the app, backend systems, or other users' data."
+  ],
+  [
+   "li",
+   "Upload malicious code, spam, or content that infringes anyone's rights."
+  ],
+  [
+   "li",
+   "Resell, sublicense, or misrepresent the app as your own product."
+  ],
+  [
+   "li",
+   "Abuse automated access (scraping, bots) that degrades service for others."
+  ],
+  [
+   "p",
+   "Violation of these rules may result in immediate suspension or permanent termination of your account."
+  ],
+  [
+   "h2",
+   "5. Subscriptions, Payments &amp; Refunds"
+  ],
+  [
+   "li",
+   "<strong>Free features</strong> remain free. Optional paid plans unlock premium features described in-app."
+  ],
+  [
+   "li",
+   "<strong>Billing:</strong> paid subscriptions are processed securely through the <strong>Google Play Store</strong> and are subject to Google Play's billing terms. We never see or store your card details."
+  ],
+  [
+   "li",
+   "<strong>Auto-renewal:</strong> subscriptions renew automatically each billing period unless cancelled at least 24 hours before renewal via your Google Play subscriptions settings."
+  ],
+  [
+   "li",
+   "<strong>Refunds:</strong> refund requests are handled under Google Play's refund policy. Contact us at <a href=\"mailto:support@inzeedo.lk\">support@inzeedo.lk</a> and we will assist where possible."
+  ],
+  [
+   "li",
+   "<strong>Price changes:</strong> we may change plan prices with reasonable advance notice inside the app; continued use after the change constitutes acceptance."
+  ],
+  [
+   "h2",
+   "6. Your Data &amp; Ledgers"
+  ],
+  [
+   "li",
+   "<strong>You own your data.</strong> Every ledger entry, customer record, and transaction you create belongs exclusively to you."
+  ],
+  [
+   "li",
+   "Cloud backup syncs your records so you can restore them when switching devices — but you should still export important reports (PDF) regularly for your own records."
+  ],
+  [
+   "li",
+   "How we collect, store, and protect your information is described in our <a href=\"/privacy-policy/ledger-lk\">Privacy Policy</a>."
+  ],
+  [
+   "li",
+   "You may request complete deletion of your account and all associated data at any time through our <a href=\"/privacy-policy/ledger-lk/account-deletion\">account-deletion page</a>. Export anything you need first — deletion is permanent."
+  ],
+  [
+   "h2",
+   "7. Service Availability &amp; Changes"
+  ],
+  [
+   "li",
+   "The app is provided on an <strong>“as-is” and “as-available”</strong> basis. We work hard for 24/7 reliability but cannot guarantee uninterrupted, error-free operation."
+  ],
+  [
+   "li",
+   "We may perform scheduled maintenance, release updates that require newer app versions, or modify/discontinue features with reasonable in-app notice."
+  ],
+  [
+   "li",
+   "You are responsible for maintaining a compatible device, operating system version, and internet connection."
+  ],
+  [
+   "h2",
+   "8. Disclaimers &amp; Limitation of Liability"
+  ],
+  [
+   "p",
+   "To the maximum extent permitted by law:"
+  ],
+  [
+   "li",
+   "We disclaim all implied warranties, including merchantability, fitness for a particular purpose, and non-infringement."
+  ],
+  [
+   "li",
+   "We are <strong>not liable</strong> for any indirect, incidental, or consequential losses — including lost profits, lost business, or ledger inaccuracies arising from your own entries, device failure, or events beyond our control."
+  ],
+  [
+   "li",
+   "Our total liability for any claim relating to the app shall not exceed the amounts you paid us (if any) in the 12 months preceding the claim — or LKR 5,000 where no fees were paid."
+  ],
+  [
+   "p",
+   "Nothing in these Terms limits liability that cannot legally be limited under Sri Lankan law."
+  ],
+  [
+   "h2",
+   "9. Termination"
+  ],
+  [
+   "li",
+   "<strong>By you:</strong> stop using the app anytime, and optionally delete your account and data via the <a href=\"/privacy-policy/ledger-lk/account-deletion\">account-deletion page</a>."
+  ],
+  [
+   "li",
+   "<strong>By us:</strong> we may suspend or terminate accounts that violate these Terms, abuse the service, or remain inactive with unpaid dues, with prior notice where practical."
+  ],
+  [
+   "li",
+   "Upon termination, your right to use the app ends immediately; paid-plan billing stops per Google Play's cancellation rules."
+  ],
+  [
+   "h2",
+   "10. Governing Law"
+  ],
+  [
+   "p",
+   "These Terms are governed by the laws of the <strong>Democratic Socialist Republic of Sri Lanka</strong>. Any disputes arising from or relating to Ledger LK shall be subject to the exclusive jurisdiction of the courts located in Sri Lanka."
+  ],
+  [
+   "p",
+   "If any provision of these Terms is found unenforceable, the remaining provisions continue in full force."
+  ],
+  [
+   "h2",
+   "11. Contact Us"
+  ],
+  [
+   "p",
+   "Questions about these Terms? Contact our team:"
+  ],
+  [
+   "p",
+   "<strong>Organization:</strong> Inzeedo (PVT) Ltd"
+  ],
+  [
+   "p",
+   "<strong>Application:</strong> Ledger LK"
+  ],
+  [
+   "p",
+   "<strong>Website:</strong> <a href=\"https://www.inzeedo.lk\">https://www.inzeedo.lk</a>"
+  ],
+  [
+   "p",
+   "<strong>Email:</strong> <a href=\"mailto:hello@inzeedo.lk\">hello@inzeedo.lk</a> / <a href=\"mailto:support@inzeedo.lk\">support@inzeedo.lk</a>"
+  ],
+  [
+   "p",
+   "<strong>Address:</strong> 670/A, Ahamed Road, Sainthamaruthu, Eastern Province, Sri Lanka"
+  ],
+  [
+   "p",
+   "Related: <a href=\"/privacy-policy/ledger-lk\">Privacy Policy</a> • <a href=\"/privacy-policy/ledger-lk/account-deletion\">Delete My Account</a> ); }"
+  ]
+ ]
+}

@@ -1,0 +1,30 @@
+import { SITE, ask } from "@/lib/site";
+import { kind } from "@/lib/pages";
+
+const list = (k) => kind(k).map((p) => [p.name, `/${p.slug}`]);
+const COLS = [
+  ["Products", [...list("product"), ["Windows app", "/download"]]],
+  ["Services", list("service")],
+  ["Industries", list("solution")],
+  ["Company", [["Work", "/portfolio"], ["Pricing", "/pricing"], ["Blog", "/blog"], ["About", "/about"], ["Where we work", "/locations"], ["Careers", "/career"], ["Contact", "/contact"], ["Privacy", "/privacy-policy"], ["Terms", "/terms"]]],
+];
+
+export default function Footer({ cta = true }) {
+  return (
+    <footer className="end over">
+      {cta && (
+        <div className="end-cta">
+          <h2>Tell us what slows you down.</h2>
+          <div className="row"><a className="btn" href="/contact">Start a project</a><a className="link" href={ask("Hello Inzeedo, I have a question.")}>Ask on WhatsApp</a></div>
+        </div>
+      )}
+      <nav className="end-cols" aria-label="All pages">
+        {COLS.map(([t, l]) => <div key={t}><h3>{t}</h3><ul>{l.map(([n, h]) => <li key={h}><a href={h}>{n}</a></li>)}</ul></div>)}
+      </nav>
+      <div className="foot">
+        <p>© {new Date().getFullYear()} Inzeedo (Pvt) Ltd, {SITE.address.city}, Sri Lanka</p>
+        <ul>{SITE.social.map(([n, u]) => <li key={n}><a href={u} target="_blank" rel="noopener">{n}</a></li>)}</ul>
+      </div>
+    </footer>
+  );
+}
