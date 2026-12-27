@@ -64,7 +64,7 @@ You can start small. Most shops need these, in this order:
 4. **A UPS**, so a power cut does not switch the computer off in the middle of a sale.
 5. **A customer display or a weighing scale**, only if your trade needs one.
 
-If you already own a printer or a scanner, send the model to the seller first. Standard ones often work, and you save the money.
+If you already own a printer or a scanner, send the model to the seller first. Standard ones often work, and you save the money. If you need new ones, see [which scanner and printer to buy](/blog/barcode-scanner-receipt-printer-price-sri-lanka).
 
 ## Ask these before you pay
 
