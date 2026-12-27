@@ -29,7 +29,7 @@ export default function Header() {
       <button ref={btn} className="burger" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? "Close" : "Menu"}</button>
       <div id="menu" className="menu" inert={!open} data-lenis-prevent>
         <nav aria-label="Mobile">
-          {[...NAV, ["Download", "/download"], ["Contact", "/contact"]].map(([n, h]) => <a key={h} href={h} aria-current={here(h)} onClick={() => setOpen(false)}>{n}</a>)}
+          {[...NAV, ["Locations", "/locations"], ["Download", "/download"], ["Contact", "/contact"]].map(([n, h]) => <a key={h} href={h} aria-current={here(h)} onClick={() => setOpen(false)}>{n}</a>)}
         </nav>
         <p><a href={chat}>WhatsApp us</a><a href={`tel:${SITE.tel}`}>{SITE.phone}</a></p>
       </div>

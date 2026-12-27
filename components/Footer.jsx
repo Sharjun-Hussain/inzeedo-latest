@@ -1,12 +1,14 @@
 import { SITE, ask } from "@/lib/site";
 import { kind } from "@/lib/pages";
+import { PLACES } from "@/lib/places";
 
 const list = (k) => kind(k).map((p) => [p.name, `/${p.slug}`]);
 const COLS = [
   ["Products", [...list("product"), ["Windows app", "/download"]]],
   ["Services", list("service")],
   ["Industries", list("solution")],
-  ["Company", [["Work", "/portfolio"], ["Pricing", "/pricing"], ["Blog", "/blog"], ["About", "/about"], ["Where we work", "/locations"], ["Careers", "/career"], ["Contact", "/contact"], ["Privacy", "/privacy-policy"], ["Terms", "/terms"]]],
+  ["Locations", [...PLACES.map((p) => [p.name, `/locations/${p.slug}`]), ["All 25 districts", "/locations#districts"]]],
+  ["Company", [["Work", "/portfolio"], ["Pricing", "/pricing"], ["Blog", "/blog"], ["About", "/about"], ["Careers", "/career"], ["Contact", "/contact"], ["Privacy", "/privacy-policy"], ["Terms", "/terms"]]],
 ];
 
 export default function Footer({ cta = true }) {

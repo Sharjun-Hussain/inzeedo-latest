@@ -26,6 +26,7 @@ export default function About() {
         <dl>
           <div><dt>Registered name</dt><dd>Inzeedo (Pvt) Ltd</dd></div>
           <div><dt>Office</dt><dd>{SITE.address.street}, {SITE.address.city}, {SITE.address.region}, Sri Lanka</dd></div>
+          <div><dt>Where we work</dt><dd><a href="/locations">The Eastern Province, Colombo and online across Sri Lanka</a></dd></div>
           <div><dt>Hours</dt><dd>{SITE.hours}</dd></div>
           <div><dt>Phone</dt><dd><a href={`tel:${SITE.tel}`}>{SITE.phone}</a></dd></div>
           <div><dt>Work with us</dt><dd><a href="/career">Internships and jobs</a></dd></div>
