@@ -24,12 +24,17 @@ export default function Apps({ ids, title }) {
                 <ul>{a.points.map((x) => <li key={x}>{x}</li>)}</ul>
                 <div className="row">{a.play ? <a className="btn" href={a.play} target="_blank" rel="noopener">Get it on Google Play</a> : <a className="btn" href={ask(a.join)}>Join the test</a>}<a className="link" href={a.href}>Details<span className="sr"> of {a.name}</span></a></div>
               </div>
-              <div className="phone" aria-hidden={!a.shot}>{a.shot ? <Image src={a.shot} alt={`${a.name} app on a phone`} width={1080} height={2340} sizes="300px" /> : <div className="ph">{DRAW[id]}</div>}</div>
+              <div className={a.shot ? "phone real" : "phone"} aria-hidden={!a.shot}>{a.shot ? <Image src={a.shot} alt={a.alt} width={780} height={1688} sizes="330px" /> : <div className="ph">{DRAW[id]}</div>}</div>
+              {ids.length === 1 && a.screens && (
+                <ul className="screens" aria-label={`Screens of the ${a.name} app`}>
+                  {a.screens.map(([src, label, alt]) => <li key={src}><div className="phone real"><Image src={src} alt={alt} width={780} height={1688} sizes="(max-width: 760px) 44vw, 270px" /></div><p>{label}</p></li>)}
+                </ul>
+              )}
             </article>
           );
         })}
       </div>
-      {ids.some((id) => !APPS[id].shot) && <p className="apps-note">Screens are simplified drawings.</p>}
+      <p className="apps-note">{ids.map((id) => APPS[id]).filter((a) => a.shot).map((a) => `${a.name} screens are real and show sample data. `)}{ids.some((id) => !APPS[id].shot) && (ids.some((id) => APPS[id].shot) ? "The other screens are simplified drawings." : "Screens are simplified drawings.")}</p>
     </section>
   );
 }

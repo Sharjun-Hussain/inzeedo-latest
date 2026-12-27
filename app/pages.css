@@ -229,6 +229,10 @@ a.index-row::before { content: ""; position: absolute; z-index: -1; inset: 0 cal
 .ph-shops li { flex-wrap: wrap; } .ph-shops span, .ph-shops b { flex: 1 1 42%; } .ph-shops b { text-align: right; } .ph em { flex: 1 0 auto; text-align: center; font-style: normal; font-size: 0.857em; padding: 0.4em 0.6em; border-radius: 1.43em; background: #f1def4; color: #7a0f84; }
 .ph-btn { text-align: center; padding: 0.857em; border-radius: 0.929em; background: #5a1ff0; color: #fff; font-weight: 500; } .app-b .ph-btn { background: #8e1590; } .app-c .ph-btn { background: #0b6b5c; }
 .ph-sanda li { align-items: center; } .ph-sanda div { display: flex; gap: 0.286em; } .ph-sanda i { width: 1.14em; height: 1.43em; border-radius: 0.357em; background: #0b6b5c26; } .ph-sanda .on { background: #0b6b5c; }
+/* Real screenshots: the whole phone is shown, never cut. */
+.phone.real { aspect-ratio: auto; align-self: center; border: 8px solid #0b0512; border-radius: 38px; margin-bottom: clamp(26px, 3vw, 52px); } .phone.real img { display: block; height: auto; }
+.screens { grid-column: 1/-1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 34px); padding: clamp(26px, 3vw, 48px) 0 clamp(26px, 3vw, 52px); border-top: 1px solid #ffffff38; }
+.app-card .screens .phone { width: min(100%, 270px); margin: 0 auto; border-width: 6px; border-radius: 30px; } .screens p { padding-top: 16px; text-align: center; font-size: 17px; }
 .apps-note { padding-top: 14px; font-size: 15px; color: #d5c9e4; }
 
 /* ---------- choose your trade ---------- */
@@ -275,7 +279,7 @@ a.index-row::before { content: ""; position: absolute; z-index: -1; inset: 0 cal
   .sheet { grid-template-columns: minmax(0, 1fr); border-radius: 26px; margin: 0; padding: 24px 18px 40px; } .toc { position: static; margin-bottom: 26px; border-block: 1px solid #1a082826; padding: 6px 0; } .toc a { padding-block: 10px; } .prose { font-size: 18px; line-height: 1.62; }
 }
 @media (max-aspect-ratio: 19/20) {
-  .apps-in { grid-template-columns: minmax(0, 1fr); } .app-card { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 0; border-radius: 26px; } .app-text { padding-bottom: 6px; } .phone, .n1 .phone, .n3 .app-card:first-child .phone { width: min(80%, 300px); } .app-text .btn { width: 100%; }
+  .apps-in { grid-template-columns: minmax(0, 1fr); } .app-card { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 0; border-radius: 26px; } .app-text { padding-bottom: 6px; } .phone, .n1 .phone, .n3 .app-card:first-child .phone { width: min(80%, 300px); } .app-text .btn { width: 100%; } .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } .app-card .screens .phone { border-width: 4px; border-radius: 22px; } .screens p { font-size: 16px; padding-top: 10px; }
   .trades a { padding: .55em 1em; }
   .months li { grid-template-columns: 1fr; } .months div { gap: 6px; } .months button { border-radius: 12px; font-size: 15px; } .d-gold .fields .num:nth-child(n) { grid-column: span 3; } .d-gold .fields .num:nth-child(5) { grid-column: 1/-1; }
   .posts, .has-big li:first-child a { grid-template-columns: minmax(0, 1fr); } .has-big li:first-child a { gap: 18px; } .has-big li:first-child .cover { border-radius: 24px; } .blog-bar label { flex: 1 1 100%; }
