@@ -69,9 +69,9 @@ export default function Motion() {
         if (wide) {
           const people = all(".people li"), fan = gsap.timeline({ scrollTrigger: scrub(".team", "top 45%", "bottom bottom", 0.5) });
           people.forEach((p, i) => {
-            const k = i - 2;
-            gsap.set(p, { zIndex: 5 - Math.abs(k) });
-            fan.fromTo(p, { x: k * 10, y: 260, rotate: k * 2.5, scale: 0.8 }, { x: () => k * innerWidth * 0.18, y: Math.abs(k) ** 1.7 * innerHeight * 0.02, rotate: k * 4, scale: 1, ease: "power2.out", duration: 1 }, 0);
+            const k = i - (people.length - 1) / 2;
+            gsap.set(p, { zIndex: 5 - Math.round(Math.abs(k)) });
+            fan.fromTo(p, { x: k * 10, y: 260, rotate: k * 2.5, scale: 0.8 }, { x: () => k * innerWidth * 0.2, y: Math.abs(k) ** 1.7 * innerHeight * 0.02, rotate: k * 4, scale: 1, ease: "power2.out", duration: 1 }, 0);
           });
           fan.to({}, { duration: 0.35 });
         } else {

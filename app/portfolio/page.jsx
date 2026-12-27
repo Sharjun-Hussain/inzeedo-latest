@@ -3,12 +3,12 @@ import Shell from "@/components/Shell";
 import { CASES } from "@/lib/pages";
 import { meta } from "@/lib/site";
 
-export const metadata = meta({ title: "Our Work: Software and Websites We Built", desc: "Projects by Inzeedo: a distribution system for Jannah Marketing, a learning platform for IVTC Campus and the WedHub wedding marketplace.", path: "/portfolio" });
+export const metadata = meta({ title: "Our Work: Software and Websites We Built", desc: "Projects by Inzeedo: a distribution system, a campus learning platform, a wedding marketplace and an online store for Foreign Emporium.", path: "/portfolio" });
 
 export default function Portfolio() {
   return (
     <Shell tone="violet" trail={[["Work", "/portfolio"]]}>
-      <section className="top-line"><h1>Work that is live and in use</h1><p>A drinks distributor, a campus and a wedding marketplace. Open any of them and try it yourself.</p></section>
+      <section className="top-line"><h1>Work you can open and try</h1><p>A drinks distributor, a campus, a wedding marketplace and an online store. Every one has a website you can visit.</p></section>
       <section className="cases">
         {CASES.map((c, i) => (
           <a key={c.id} href={`/portfolio/${c.slug}`} className={`case-${c.id}`}>

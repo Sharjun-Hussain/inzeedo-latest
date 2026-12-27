@@ -172,7 +172,8 @@ article:hover > .b-in::after { opacity: 1; }
 .people li:hover img { scale: 1.06; }
 .person div { position: absolute; inset: auto 0 0; padding: 70px 22px 20px; background: linear-gradient(#0000, #0b0216e0); }
 .person h3 { font-size: clamp(24px, 2.2vw, 36px); padding-bottom: 4px; }
-.t-sharjoon { --tone: #ff7a3c; } .t-insath { --tone: #8d3bff; } .t-mareer { --tone: #ff3fa0; } .t-rumaan { --tone: #ffae1a; } .t-sarafan { --tone: #4a5cff; }
+.t-sharjoon { --tone: #ff7a3c; } .t-insath { --tone: #8d3bff; } .t-sarafath { --tone: #c4247f; }
+.initials { position: absolute; inset: 0 0 22%; display: grid; place-items: center; font-size: clamp(64px, 7vw, 130px); letter-spacing: -.06em; } .t-sarafan { --tone: #4a5cff; }
 
 /* contact */
 .contact { padding: 18svh 0 0; }
@@ -225,7 +226,7 @@ address a { display: inline-block; padding: 6px 0; font-size: clamp(19px, 1.55vw
 @media not all and (max-aspect-ratio: 19/20) {
   .gl .team { height: 230svh; }
   .gl .people { display: block; padding: 0; }
-  .gl .people li { position: absolute; width: min(17vw, 42svh); left: calc(50% - min(8.5vw, 21svh)); bottom: 15svh; }
+  .gl .people li { position: absolute; width: min(19vw, 46svh); left: calc(50% - min(9.5vw, 23svh)); bottom: 15svh; }
 }
 @media (max-aspect-ratio: 19/20) {
   .nav, .desk { display: none; } .burger { display: block; }
@@ -252,7 +253,7 @@ address a { display: inline-block; padding: 6px 0; font-size: clamp(19px, 1.55vw
   .team h2 { padding-top: 20svh; }
   .gl .people { display: block; padding-bottom: 14svh; }
   .gl .people li { position: sticky; top: calc(88px + var(--n, 0px)); margin-bottom: 24px; }
-  .people li:nth-child(2) { --n: 10px; } .people li:nth-child(3) { --n: 20px; } .people li:nth-child(4) { --n: 30px; } .people li:nth-child(5) { --n: 40px; }
+  .people li:nth-child(2) { --n: 10px; } .people li:nth-child(3) { --n: 20px; } .people li:nth-child(4) { --n: 30px; }
   .person { max-height: 70svh; width: 100%; }
   .talk { grid-template-columns: minmax(0, 1fr); gap: 34px; } .chat { grid-row: auto; grid-column: auto; position: relative; top: 0; }
   .chat-in { border-radius: 26px; } .chat-body { min-height: 190px; } .picks { gap: 8px; padding-top: 14px; } .picks span { padding: 10px 16px; }

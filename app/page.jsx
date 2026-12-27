@@ -5,6 +5,7 @@ import Motion from "@/components/Motion";
 import { StarPattern, Building } from "@/components/Drawings";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
+import Person from "@/components/Person";
 import { SITE, SERVICES, WORK, PRODUCTS, STEPS, TEAM, CODESK, ask } from "@/lib/site";
 
 const jsonLd = {
@@ -19,7 +20,7 @@ const jsonLd = {
       address: { "@type": "PostalAddress", streetAddress: SITE.address.street, addressLocality: SITE.address.city, addressRegion: SITE.address.region, addressCountry: "LK" },
       openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "08:30", closes: "18:30" },
       areaServed: "Sri Lanka", sameAs: SITE.social.map((s) => s[1]),
-      founder: TEAM.map(([, name]) => ({ "@type": "Person", name })),
+      founder: TEAM.map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.job })),
       makesOffer: SERVICES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.text } })),
     },
     { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, publisher: { "@id": `${SITE.url}/#organization` }, inLanguage: "en" },
@@ -138,16 +139,9 @@ export default function Home() {
 
         <section id="team" className="team" data-stage="team" aria-labelledby="team-h">
           <div className="pin over">
-            <h2 id="team-h">Five founders,{" "}<br />one team</h2>
+            <h2 id="team-h">Four founders,{" "}<br />one team</h2>
             <ul className="people">
-              {TEAM.map(([id, n, r]) => (
-                <li key={id} data-tilt className={`t-${id}`}>
-                  <div className="person">
-                    <Image src={`/team/${id}.webp`} alt={`${n}, ${r.toLowerCase()} of Inzeedo`} width={720} height={900} sizes="(min-width: 900px) 24vw, 86vw" />
-                    <div><h3>{n}</h3><p>{r}</p></div>
-                  </div>
-                </li>
-              ))}
+              {TEAM.map((p) => <li key={p.id} data-tilt className={`t-${p.id}`}><Person p={p} as="h3" sizes="(min-width: 900px) 24vw, 86vw" /></li>)}
             </ul>
           </div>
         </section>

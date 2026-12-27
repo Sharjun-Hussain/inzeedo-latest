@@ -3,7 +3,7 @@ import Shell, { Crumbs } from "@/components/Shell";
 import { CASES } from "@/lib/pages";
 import { SITE, meta } from "@/lib/site";
 
-const LONG = { jannah: 2650, ivtc: 3000, wedhub: 1480 }, PHONE = { jannah: 3000, ivtc: 3000, wedhub: 2680 };
+const LONG = { jannah: 2650, ivtc: 3000, wedhub: 1480, foreign: 1500, igen: 3000 }, PHONE = { jannah: 3000, ivtc: 3000, wedhub: 2680, foreign: 3000, igen: 3000 };
 const find = (s) => CASES.find((c) => c.slug === s);
 export const dynamicParams = false;
 export const generateStaticParams = () => CASES.map((c) => ({ client: c.slug }));
@@ -22,7 +22,7 @@ export default async function Case({ params }) {
         <div className="reel"><span>{site}</span><div className="reel-in"><Image src={`/work/${c.id}-long.webp`} alt={`Home page of the ${c.name} website on a computer`} width={1200} height={LONG[c.id]} sizes="(min-width: 900px) 70vw, 100vw" priority /></div></div>
         <div className="reel reel-phone"><div className="reel-in"><Image src={`/work/${c.id}-phone-long.webp`} alt={`${c.name} website on a phone`} width={600} height={PHONE[c.id]} sizes="(min-width: 900px) 20vw, 60vw" /></div></div>
       </section>
-      <section className="story"><h2>Before</h2><p className="read">{c.before}</p></section>
+      <section className="story"><h2>{c.before ? "Before" : "The shop"}</h2><p className="read">{c.before || c.about}</p></section>
       <section className="list built" aria-labelledby="b-h"><h2 id="b-h">What we built</h2><ul>{c.built.map(([a, b]) => <li key={a}><h3>{a}</h3><p>{b}</p></li>)}</ul></section>
       <section className="story"><h2>Today</h2><p className="read">{c.after}</p><p className="did">Services: {c.services.map(([a, h], i) => <span key={h}>{i > 0 && ", "}<a href={h}>{a}</a></span>)}</p></section>
       <nav className="next one" aria-label="Next project"><a href={`/portfolio/${n.slug}`}><span>{n.name}</span><small>Next project</small></a></nav>
