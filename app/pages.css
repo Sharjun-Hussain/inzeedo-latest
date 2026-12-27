@@ -235,7 +235,7 @@ a.index-row::before { content: ""; position: absolute; z-index: -1; inset: 0 cal
 .apps { padding: var(--gap) var(--pad) 0; } .apps > h2 { font-size: clamp(34px, 4vw, 72px); padding-bottom: clamp(24px, 3vw, 48px); }
 .apps-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; } .n1 .apps-in { grid-template-columns: 1fr; } .n3 .app-card:first-child { grid-column: 1/-1; }
 .app-card { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px 3vw; padding: clamp(24px, 3vw, 52px) clamp(22px, 3vw, 52px) 0; border-radius: 30px; overflow: clip; background: linear-gradient(150deg, var(--a), var(--b)); }
-.app-a { --a: #2b0fa8; --b: #7a1fc9; } .app-b { --a: #6a0f7c; --b: #a81788; } .app-c { --a: #053d35; --b: #0a655c; }
+.app-a { --a: #2b0fa8; --b: #7a1fc9; } .app-b { --a: #6a0f7c; --b: #a81788; } .app-c { --a: #053d35; --b: #0a655c; } .app-d { --a: #4a2600; --b: #9a5a06; }
 .app-text { padding-bottom: clamp(26px, 3vw, 52px); align-self: center; } .app-text h3 { font-size: clamp(29px, 2.8vw, 52px); padding: 16px 0 10px; } .app-text > p { font-size: clamp(17px, 1.25vw, 20px); } .app-text ul { padding: 16px 0 20px; }
 .app-text li { padding: 9px 0; border-top: 1px solid #ffffff38; } .app-text .row { flex-wrap: wrap; }
 .phone { container-type: inline-size; align-self: end; justify-self: center; width: min(100%, 290px); aspect-ratio: 9/15; border: 9px solid #0b0512; border-bottom: 0; border-radius: 38px 38px 0 0; overflow: clip; background: #f6f2fb; color: var(--dark); box-shadow: 0 0 0 1.5px #ffffff40, 0 40px 80px -20px #000a; transition: transform .8s var(--out); } .app-card:hover .phone { transform: translateY(-10px); } .phone img { width: 100%; }
@@ -249,7 +249,7 @@ a.index-row::before { content: ""; position: absolute; z-index: -1; inset: 0 cal
 /* Real screenshots: the whole phone is shown, never cut. */
 .phone.real { aspect-ratio: auto; align-self: center; border: 8px solid #0b0512; border-radius: 38px; margin-bottom: clamp(26px, 3vw, 52px); } .phone.real img { display: block; height: auto; }
 .screens { grid-column: 1/-1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 34px); padding: clamp(26px, 3vw, 48px) 0 clamp(26px, 3vw, 52px); border-top: 1px solid #ffffff38; }
-.app-card .screens .phone { width: min(100%, 270px); margin: 0 auto; border-width: 6px; border-radius: 30px; } .screens p { padding-top: 16px; text-align: center; font-size: 17px; }
+.screens.s3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .app-card .screens .phone { width: min(100%, 270px); margin: 0 auto; border-width: 6px; border-radius: 30px; } .screens p { padding-top: 16px; text-align: center; font-size: 17px; }
 .apps-note { padding-top: 14px; font-size: 15px; color: #d5c9e4; }
 
 /* ---------- choose your trade ---------- */
@@ -296,7 +296,7 @@ a.index-row::before { content: ""; position: absolute; z-index: -1; inset: 0 cal
   .sheet { grid-template-columns: minmax(0, 1fr); border-radius: 26px; margin: 0; padding: 24px 18px 40px; } .toc { position: static; margin-bottom: 26px; border-block: 1px solid #1a082826; padding: 6px 0; } .toc a { padding-block: 10px; } .prose { font-size: 18px; line-height: 1.62; }
 }
 @media (max-aspect-ratio: 19/20) {
-  .apps-in { grid-template-columns: minmax(0, 1fr); } .app-card { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 0; border-radius: 26px; } .app-text { padding-bottom: 6px; } .phone, .n1 .phone, .n3 .app-card:first-child .phone { width: min(80%, 300px); } .app-text .btn { width: 100%; } .screens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } .app-card .screens .phone { border-width: 4px; border-radius: 22px; } .screens p { font-size: 16px; padding-top: 10px; }
+  .apps-in { grid-template-columns: minmax(0, 1fr); } .app-card { grid-template-columns: minmax(0, 1fr); padding: 26px 20px 0; border-radius: 26px; } .app-text { padding-bottom: 6px; } .phone, .n1 .phone, .n3 .app-card:first-child .phone { width: min(80%, 300px); } .app-text .btn { width: 100%; } .screens, .screens.s3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } .s3 li:last-child { grid-column: 1/-1; width: calc(50% - 7px); justify-self: center; } .app-card .screens .phone { border-width: 4px; border-radius: 22px; } .screens p { font-size: 16px; padding-top: 10px; }
   .trades a { padding: .55em 1em; }
   .months li { grid-template-columns: 1fr; } .months div { gap: 6px; } .months button { border-radius: 12px; font-size: 15px; } .d-gold .fields .num:nth-child(n) { grid-column: span 3; } .d-gold .fields .num:nth-child(5) { grid-column: 1/-1; }
   .posts, .has-big li:first-child a { grid-template-columns: minmax(0, 1fr); } .has-big li:first-child a { gap: 18px; } .has-big li:first-child .cover { border-radius: 24px; } .blog-bar label { flex: 1 1 100%; }
