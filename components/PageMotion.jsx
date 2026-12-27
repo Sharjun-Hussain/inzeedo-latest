@@ -21,8 +21,8 @@ export default function PageMotion() {
         const all = (s) => gsap.utils.toArray(s), below = (e) => e.getBoundingClientRect().top > innerHeight * 0.92;
         const wide = innerWidth > innerHeight * 0.95;
 
-        // Big headings rise line by line.
-        all(".inner h2, .end h2").filter((e) => below(e) && !e.closest(".sheet")).forEach((e) => {
+        // Big headings rise line by line. Names on the team cards stay still.
+        all(".inner h2, .end h2").filter((e) => below(e) && !e.closest(".sheet, .person")).forEach((e) => {
           const s = SplitText.create(e, { type: "lines", mask: "lines", linesClass: "ln" });
           gsap.from(s.lines, { yPercent: 110, duration: 1.1, stagger: 0.09, ease: "expo.out", scrollTrigger: { trigger: e, start: "top 92%", once: true }, onComplete: () => s.revert() });
         });
