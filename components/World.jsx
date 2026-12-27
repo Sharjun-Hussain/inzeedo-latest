@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { PALETTES } from "@/lib/world/palettes";
+import { realGpu } from "@/lib/world/gpu";
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -12,48 +13,50 @@ export default function World() {
   const bg = useRef(null), fg = useRef(null);
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let dead = false, stop = () => {};
+    const small = innerWidth < 900, root = document.documentElement, context = realGpu(fg.current, small);
+    if (!context) return () => root.classList.remove("flat");
+    let dead = false, stop = () => root.classList.remove("gl");
     (async () => {
-      const [T, O, { createBackdrop }] = await Promise.all([import("three"), import("@/lib/world/objects"), import("@/lib/world/backdrop")]);
-      if (dead) return;
-      let r;
-      try { r = new T.WebGLRenderer({ canvas: fg.current, antialias: true, alpha: true, powerPreference: "high-performance" }); } catch { return; }
-      const back = createBackdrop(bg.current);
-      const small = innerWidth < 900;
-      const root = document.documentElement;
       root.classList.add("gl");
+      await Promise.resolve(); dispatchEvent(new Event("world"));
+      const [T, O, { createBackdrop }] = await Promise.all([import("@/lib/world/kit"), import("@/lib/world/objects"), import("@/lib/world/backdrop")]);
+      if (dead) return;
+      await T.idle();
+      let r;
+      try { r = new T.WebGLRenderer({ canvas: fg.current, context, antialias: true, alpha: true }); } catch { return; }
+      r.debug.checkShaderErrors = false; // asking for errors makes the browser wait for the graphics chip
+      const back = createBackdrop(bg.current);
+      await T.rest(); if (dead) return;
 
       const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 0.1, 60);
       cam.position.z = 16;
       const env = O.studio(r);
+      await T.rest(); if (dead) return;
       scene.environment = env.texture; scene.environmentIntensity = 0.95;
       const key = new T.DirectionalLight("#ffffff", 1.5); key.position.set(-4, 7, 9); scene.add(key);
 
       const mark = O.buildMark(); scene.add(mark.root);
+      await T.rest(); await T.warm(r, cam, scene, mark.root);
+      if (dead) return;
       const dust = O.buildDust(small ? 34 : 80); scene.add(dust.mesh);
 
       // Textures and service objects wait until the first screen is running.
-      const tex = {}, loader = new T.TextureLoader();
-      let project = null, services = [], cards = [], ready = false;
+      const tex = {}, drawn = ["desktop", "pos", "customers", "codesk"];
+      let project = null, ready = false; const services = [], cards = [], TOTAL = 6, SHEETS = 3;
       const load = async () => {
         await document.fonts.ready;
-        await Promise.all(Object.entries(SRC).map(async ([k, u]) => { const t = await loader.loadAsync(u); t.colorSpace = T.SRGBColorSpace; t.anisotropy = small ? 4 : 8; tex[k] = t; }));
+        await Promise.all(Object.entries(SRC).map(async ([k, u]) => { tex[k] = await T.loadTex(T, u, drawn.includes(k), small ? 2 : 4); }));
         for (const id of ["software", "web", "shop", "mobile", "erp", "connect"]) {
           if (dead) return;
           const s = O.SERVICE_BUILDERS[id](tex), holder = new T.Group();
           holder.add(s.root); holder.visible = false; scene.add(holder);
+          await T.idle(300); await T.warm(r, cam, scene, holder);
           services.push({ holder, tick: s.tick });
-          await new Promise((k) => setTimeout(k, 30));
+          await T.idle(300);
         }
-        project = O.buildProject(tex); project.root.visible = false; scene.add(project.root);
-        cards = ["jannah", "ivtc", "wedhub"].map((k) => { const m = O.buildCard(tex[k]); m.visible = false; scene.add(m); return m; });
-        // Compile and upload now so nothing stutters mid-scroll.
-        const all = [...services.map((s) => s.holder), ...cards, project.root];
-        all.forEach((o) => { o.visible = true; });
-        await r.compileAsync(scene, cam).catch(() => {});
-        Object.values(tex).forEach((t) => r.initTexture(t));
-        all.forEach((o) => { o.visible = false; });
+        for (const k of ["jannah", "ivtc", "wedhub"]) { const m = O.buildCard(tex[k]); m.visible = false; scene.add(m); await T.warm(r, cam, scene, m); cards.push(m); await T.idle(300); }
+        const p = O.buildProject(tex); p.root.visible = false; scene.add(p.root);
+        await T.idle(300); await T.warm(r, cam, scene, p.root); project = p;
         ready = true;
       };
 
@@ -67,46 +70,51 @@ export default function World() {
         const nw = fg.current.clientWidth, nh = fg.current.clientHeight;
         if (nw !== w || nh !== h) {
           w = nw; h = nh; wide = w > h * 0.95; short = !wide && h < 700;
-          r.setPixelRatio(Math.min(devicePixelRatio, 1.6) * quality); r.setSize(w, h, false);
+          r.setPixelRatio(Math.min(devicePixelRatio, 1.5) * quality); r.setSize(w, h, false);
           cam.aspect = w / h; cam.updateProjectionMatrix();
           H = 2 * Math.tan(Math.PI / 12) * 16; W = H * cam.aspect;
           back?.size(w, h);
         }
         measure();
       };
+      let Y = scrollY; // read once per frame
       // p: progress while pinned. off: how far (in screens) the section is from being pinned.
       const at = (n) => {
         const s = st[n]; if (!s) return null;
-        const run = Math.max(1, s.h - innerHeight), y = scrollY - s.top;
+        const run = Math.max(1, s.h - innerHeight), y = Y - s.top;
         return { p: clamp(y / run), off: y < 0 ? y / innerHeight : Math.max(0, (y - run) / innerHeight), run: y / run };
       };
       const ptr = { x: 0.5, y: 0.4, cx: 0.5, cy: 0.4 };
-      const move = (e) => { ptr.x = e.clientX / innerWidth; ptr.y = e.clientY / innerHeight; };
+      let woke = 0;
+      const move = (e) => { woke = performance.now(); ptr.x = e.clientX / innerWidth; ptr.y = e.clientY / innerHeight; };
 
       const col = new T.Color(), pal = new Float32Array(9), want = new Float32Array(9);
       const aim = (list) => list.forEach((c, i) => { col.setStyle(c, T.LinearSRGBColorSpace); want.set([col.r, col.g, col.b], i * 3); });
       aim(PALETTES.hero); pal.set(want);
       const palette = () => {
-        const mid = scrollY + innerHeight * 0.5; let name = "hero";
+        const mid = Y + innerHeight * 0.5; let name = "hero";
         for (const k in st) if (st[k].top <= mid) name = k;
         const s = at(name), P = PALETTES[name] || PALETTES.about;
         aim(Array.isArray(P[0]) ? P[Math.round(s.p * (P.length - 1))] : P);
       };
 
-      const d = new T.Object3D(), t0 = performance.now(); let last = scrollY, vel = 0, clean = false, raf = 0;
+      const d = new T.Object3D(), t0 = performance.now(); let last = Y, vel = 0, clean = false, raf = 0, odd = false;
       const frame = () => {
         raf = requestAnimationFrame(frame);
-        const now = performance.now(), t = (now - t0) / 1000;
+        Y = scrollY; const now = performance.now(), t = (now - t0) / 1000;
         // Slow device: lower the 3D resolution in steps until it keeps up.
         if (ready && now - prev < 250) slow += (now - prev - slow) * 0.04;
         prev = now;
-        if (slow > 24 && quality > 0.7) { quality -= 0.17; slow = 16; r.setPixelRatio(Math.min(devicePixelRatio, 1.6) * quality); }
-        vel += ((scrollY - last) / innerHeight - vel) * 0.14; last = scrollY;
+        if (slow > 21 && quality > 0.55) { quality -= 0.15; slow = 16; r.setPixelRatio(Math.min(devicePixelRatio, 1.5) * quality); }
+        // Nothing is moving except the slow drift: half the frames look the same and free the graphics chip.
+        if (Y !== last) woke = now;
+        odd = !odd; if (odd && t > 2.2 && now - woke > 700) return;
+        vel += ((Y - last) / innerHeight - vel) * 0.14; last = Y;
         ptr.cx += (ptr.x - ptr.cx) * 0.06; ptr.cy += (ptr.y - ptr.cy) * 0.06;
         const mx = ptr.cx - 0.5, my = ptr.cy - 0.5;
         palette();
         for (let i = 0; i < 9; i++) pal[i] += (want[i] - pal[i]) * 0.055;
-        if (!small || n++ % 2 === 0) back?.draw(t, ptr.cx, ptr.cy, pal);
+        if (n++ % 2 === 0) back?.draw(t, ptr.cx, ptr.cy, pal);
 
         const hero = at("hero"), steps = at("steps"), sv = at("services"), wk = at("work");
         let live = false;
@@ -139,8 +147,8 @@ export default function World() {
 
         services.forEach(({ holder, tick }, i) => {
           holder.visible = false;
-          if (!ready || !sv || sv.off <= -1 || sv.off >= 1) return;
-          const k = sv.p * (services.length - 1) - i, a = smooth(0.3, 0.7, Math.abs(k)) * Math.sign(k);
+          if (!sv || sv.off <= -1 || sv.off >= 1) return;
+          const k = sv.p * (TOTAL - 1) - i, a = smooth(0.3, 0.7, Math.abs(k)) * Math.sign(k);
           if (Math.abs(a) > 0.995) return;
           holder.visible = live = true;
           holder.scale.setScalar(wide ? Math.min(H / 7.8, W / 13) : Math.min(W / (i > 3 ? 7.3 : 5.9), H / (short ? 13 : 11.5)));
@@ -151,8 +159,8 @@ export default function World() {
 
         cards.forEach((c, i) => {
           c.visible = false;
-          if (!ready || !wk || wk.off <= -1 || wk.off >= 1) return;
-          const k = i - wk.p * (cards.length - 1), hold = Math.sign(k) * (Math.floor(Math.abs(k)) + smooth(0.12, 0.88, Math.abs(k) % 1)), a = hold * 1.02, R = wide ? 9.5 : 5.2;
+          if (!wk || wk.off <= -1 || wk.off >= 1) return;
+          const k = i - wk.p * (SHEETS - 1), hold = Math.sign(k) * (Math.floor(Math.abs(k)) + smooth(0.12, 0.88, Math.abs(k) % 1)), a = hold * 1.02, R = wide ? 9.5 : 5.2;
           if (Math.abs(k) > 1.6) return;
           c.visible = live = true;
           const s = wide ? Math.min((W * 0.52) / 6, (H * 0.6) / 3.75) : (W * (short ? 0.78 : 0.9)) / 6;
@@ -167,7 +175,7 @@ export default function World() {
         dust.mesh.visible = !quiet;
         if (!quiet) {
           live = true;
-          const fly = hero ? hero.p * 9 : 0, span = H * 2.1, sy = scrollY / innerHeight;
+          const fly = hero ? hero.p * 9 : 0, span = H * 2.1, sy = Y / innerHeight;
           dust.seeds.forEach(([x, y, z, s, o], i) => {
             const zz = -9 + ((z * 19 + fly) % 19), k = 0.4 + z * 0.7;
             d.position.set(x * W * 1.9, ((((y * span + sy * H * k + t * 0.06) % span) + span) % span) - span / 2, zz);
@@ -183,10 +191,11 @@ export default function World() {
       const ro = new ResizeObserver(size); ro.observe(document.body); ro.observe(fg.current);
       addEventListener("pointermove", move, { passive: true });
       frame();
-      dispatchEvent(new Event("world"));
-      const idle = setTimeout(() => load().catch(() => {}), 900);
+      // The other objects are made after the opening move, or as soon as someone scrolls.
+      let begun = false; const begin = () => { if (begun || dead) return; begun = true; load().catch(() => {}); };
+      const idle = setTimeout(begin, 2000); addEventListener("scroll", begin, { once: true, passive: true });
       stop = () => {
-        clearTimeout(idle); cancelAnimationFrame(raf); ro.disconnect(); removeEventListener("pointermove", move);
+        clearTimeout(idle); removeEventListener("scroll", begin); cancelAnimationFrame(raf); ro.disconnect(); removeEventListener("pointermove", move);
         root.classList.remove("gl");
         scene.traverse((o) => { o.geometry?.dispose(); if (o.material) { o.material.map?.dispose(); o.material.dispose(); } });
         env.dispose(); r.dispose();
@@ -199,7 +208,7 @@ export default function World() {
     <div aria-hidden="true">
       <canvas ref={bg} className="world-bg" />
       <canvas ref={fg} className="world-fg" />
-      <div className="grain" />
+      <div className="still" />
     </div>
   );
 }

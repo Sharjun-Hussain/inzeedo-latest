@@ -36,7 +36,7 @@ export default function PageMotion() {
         all(".reel").forEach((e) => { const im = e.querySelector("img"), v = e.querySelector(".reel-in"); gsap.to(im, { y: () => -Math.max(0, im.offsetHeight - v.offsetHeight), ease: "none", scrollTrigger: { trigger: e, start: "top 55%", end: "bottom 20%", scrub: 0.5, invalidateOnRefresh: true } }); });
         // Prices count up.
         all("[data-count]").filter(below).forEach((e) => { const o = { v: 0 }, n = +e.dataset.count; gsap.to(o, { v: n, duration: 1.6, ease: "power3.out", scrollTrigger: { trigger: e, start: "top 88%", once: true }, onUpdate: () => { e.textContent = `LKR ${Math.round(o.v).toLocaleString("en-US")}`; } }); });
-        all(".read").forEach((e) => { const s = SplitText.create(e, { type: "words" }); gsap.fromTo(s.words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: e, start: "top 78%", end: "bottom 55%", scrub: 0.3 } }); });
+        all(".read").forEach((e) => { const s = SplitText.create(e, { type: "words", aria: "none" }); gsap.fromTo(s.words, { opacity: 0.42 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: { trigger: e, start: "top 78%", end: "bottom 55%", scrub: 0.3 } }); });
         if (wide) all(".crew li").forEach((e, i) => gsap.from(e, { y: 120 + i * 60, rotate: i % 2 ? 5 : -5, ease: "power2.out", scrollTrigger: { trigger: ".crew", start: "top bottom", end: "top 35%", scrub: 0.5 } }));
       });
       ScrollTrigger.refresh();

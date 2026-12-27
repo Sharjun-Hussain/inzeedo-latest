@@ -31,7 +31,7 @@ section { position: relative; }
 .link:hover { background-size: 0 2px; background-position: 100% calc(100% - 8px); }
 
 /* header */
-.top { position: fixed; z-index: 50; inset: 12px calc(var(--pad) - 14px) auto; display: flex; align-items: center; gap: 24px; padding: 8px 8px 8px 16px; border-radius: 99px; background: #0b0516d9; backdrop-filter: blur(18px) saturate(1.4); }
+.top { position: fixed; z-index: 50; inset: 12px calc(var(--pad) - 14px) auto; display: flex; align-items: center; gap: 24px; padding: 8px 8px 8px 16px; border-radius: 99px; background: #0b0516ee; }
 .logo { display: flex; align-items: center; gap: 9px; min-height: 44px; margin-right: auto; position: relative; z-index: 2; }
 .logo img { height: 34px; width: auto; } .logo img + img { height: 23px; }
 .nav { display: flex; gap: 6px; }
@@ -48,7 +48,11 @@ section { position: relative; }
 .world-bg, .world-fg { position: fixed; inset: 0; width: 100%; height: 100lvh; pointer-events: none; display: none; }
 .gl .world-bg, .gl .world-fg { display: block; }
 .world-bg { z-index: 0; } .world-fg { z-index: 2; }
-.grain { position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: .11; mix-blend-mode: overlay; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
+/* the still version, for visitors without a graphics chip */
+.still { display: none; } .flat .still { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(70vmax 60vmax at 88% 85%, #5b1482, #0000), radial-gradient(60vmax 50vmax at 12% 8%, #2a0b6b, #0000), #080312; }
+.flat .hero .pin { background: url(/brand/mark.webp) 92% 50% / min(38vw, 70svh) no-repeat; }
+.flat .svc-list article { display: grid; gap: 18px; justify-items: start; }
+.flat main { position: relative; z-index: 1; }
 .under { position: relative; z-index: 1; } .over { position: relative; z-index: 3; }
 .duo { display: grid; grid-template-columns: minmax(0, 1fr); } .gl .duo > * { grid-area: 1/1; }
 .gl .pin { position: sticky; top: 0; height: 100svh; align-self: start; overflow: clip; }
@@ -230,6 +234,7 @@ address a { display: inline-block; padding: 6px 0; font-size: clamp(19px, 1.55vw
   .hero-copy > p { font-size: 17px; padding: 18px 0 20px; }
   .about { padding: 20svh var(--pad) 30svh; }
   .services .kicker, .work .kicker, .steps .kicker { padding-top: 92px; }
+  .flat .hero .pin { background-position: 50% 13svh; background-size: min(78vw, 42svh); align-items: flex-end; }
   .gl .svc-list article { inset: auto 0 4svh; width: auto; padding: 0 var(--pad); gap: 14px; }
   .svc-list ul { gap: 6px; } .svc-list li { font-size: 15px; padding: 5px 12px; }
   .gl .ticks { top: 30%; right: 10px; gap: 5px; } .ticks i { height: 20px; width: 3px; }
@@ -255,7 +260,7 @@ address a { display: inline-block; padding: 6px 0; font-size: clamp(19px, 1.55vw
   address { grid-template-columns: 1fr; gap: 18px; }
 }
 /* touch devices: skip the costly full-screen blends */
-@media (hover: none) { .grain { display: none; } .top { backdrop-filter: none; background: #0b0516f2; } }
+@media (hover: none) { .top { background: #0b0516f2; } }
 /* upright tablets */
 @media (min-width: 600px) and (max-aspect-ratio: 19/20) { .deck figure { padding-bottom: 20%; } .detail { width: 52%; right: 3%; bottom: 0; } }
 /* small phones */

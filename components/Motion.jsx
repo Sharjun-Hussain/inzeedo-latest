@@ -32,18 +32,19 @@ export default function Motion() {
         // Hero: the copy lifts away and the camera goes through the logo.
         gsap.to(".hero-copy", { autoAlpha: 0, y: -120, ease: "power1.in", scrollTrigger: scrub(".hero", "top top", () => "+=" + innerHeight * 0.6) });
 
-        const words = SplitText.create(".about p", { type: "words" });
-        gsap.fromTo(words.words, { opacity: 0.12, ...(wide && { filter: "blur(6px)" }) }, { opacity: 1, ...(wide && { filter: "blur(0px)" }), stagger: 0.1, ease: "none", scrollTrigger: scrub(".about", "top 65%", "bottom 80%", 0.3) });
+        const words = SplitText.create(".about p", { type: "words", aria: "none" });
+        gsap.fromTo(words.words, { opacity: 0.42 }, { opacity: 1, stagger: 0.1, ease: "none", scrollTrigger: scrub(".about", "top 65%", "bottom 80%", 0.3) });
 
         // Pinned sections show one item at a time.
         const swaps = [];
         all("[data-swap]").forEach((sec) => {
           const sets = [...sec.querySelectorAll("[data-set]")].map((s) => [...s.children]);
           const n = sets[0].length, set = (i) => sets.forEach((l) => l.forEach((e, k) => { e.classList.toggle("on", k === i); e.classList.toggle("past", k < i); }));
+          const gauge = sec.querySelector(".ticks, .bar"); // only the meter needs the number: setting it on the section restyles everything inside
           let cur = 0; set(0);
           swaps.push(() => sets.flat().forEach((e) => e.classList.remove("on", "past")));
           ScrollTrigger.create({ trigger: sec, start: "top top", end: "bottom bottom", onUpdate: (s) => {
-            sec.style.setProperty("--p", s.progress.toFixed(4));
+            gauge?.style.setProperty("--p", s.progress.toFixed(3));
             const i = Math.round(s.progress * (n - 1)); if (i !== cur) set((cur = i));
           } });
         });
