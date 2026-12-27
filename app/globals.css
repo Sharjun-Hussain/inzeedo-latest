@@ -5,9 +5,12 @@
   --out: cubic-bezier(.16, 1, .3, 1);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+/* Host Grotesk draws "-" almost as wide as a long dash. This tiny font holds one shorter hyphen, used for that character only. */
+@font-face { font-family: "Short Hyphen"; font-weight: 100 549; unicode-range: U+2D; src: url(data:font/woff;base64,d09GRgABAAAAAAJcAAoAAAAAAoAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAADEAAABgRi9DlWNtYXAAAAGgAAAAKwAAADQADACAZ2x5ZgAAAdQAAAAaAAAAGoHXiQ9oZWFkAAAA9AAAADYAAAA2L0lfWGhoZWEAAAEsAAAAIAAAACQFXACOaG10eAAAAZgAAAAGAAAABgHCAABsb2NhAAABzAAAAAYAAAAGAA0AAG1heHAAAAFMAAAAFgAAACAABAAGbmFtZQAAAfAAAABcAAAAb3tb6Q1wb3N0AAACTAAAAA8AAAAmABQAAAABAAAAAQAAsaJwgF8PPPUAAwPoAAAAAOdWjdwAAAAA51aN3AA8ATgBSgGIAAAAAwACAAAAAAAAeJxjYGRgYL7y7xQDA2Mbgw2DDaMXAyMDKmAEAGwdA+14nGNgZGBgYGJgYQDRIBYaAAABEgALAAB4nGNgZmxjnMDAysDCQBgwInPs7e3tGRgYdBl0ma/8O8XAwHyF0QxNvQIDAwDyLQZJAAAAAYYAAAA8AAB4nCXHQQ0AIAwAscImAQEYwL8R/IxkfO5STASWMPppI2X7VP3WbXtQ8waJAAAAAAAADQAAAAEAPAE4AUoBiAADAAATNSEVPAEOAThQUAAAAHicLcYxCoNAAADBORVCQNLYpLRPnzdY6wssDq8QlUMLfx+UTLEsKl/BJajvXgoPtVKonoK35v+Fl8+Q1ry33bmluPRxOuYxGySrbNfqnDZJtOhFk8NslH81Aw/EeJxjYGLAD0DyAgAAigAVAA==) format("woff"); }
+@font-face { font-family: "Short Hyphen"; font-weight: 550 900; unicode-range: U+2D; src: url(data:font/woff;base64,d09GRgABAAAAAAJcAAoAAAAAAoAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAADEAAABgRi9DlWNtYXAAAAGgAAAAKwAAADQADACAZ2x5ZgAAAdQAAAAaAAAAGp3XeytoZWFkAAAA9AAAADYAAAA2L0lfWGhoZWEAAAEsAAAAIAAAACQFXACOaG10eAAAAZgAAAAGAAAABgHCAABsb2NhAAABzAAAAAYAAAAGAA0AAG1heHAAAAFMAAAAFgAAACAABAAGbmFtZQAAAfAAAABcAAAAb3tb6Q1wb3N0AAACTAAAAA8AAAAmABQAAAABAAAAAQAAeaKMSF8PPPUAAwPoAAAAAOdWjdwAAAAA51aN3AA8ASoBSgGWAAAAAwACAAAAAAAAeJxjYGRgYL7y7xQDA2Mbgw2DDaMXAyMDKmAEAGwdA+14nGNgZGBgYGJgYQDRIBYaAAABEgALAAB4nGNgZmxjnMDAysDCQBgwInPs7e3tGRgYdBl0ma/8O8XAwHyF0QxNvQIDAwDyLQZJAAAAAYYAAAA8AAB4nCXHQQ0AIAwAscImAQEYwL8R/IxkfO5STASWMPppI2X7VP3WbXtQ8waJAAAAAAAADQAAAAEAPAEqAUoBlgADAAATNSEVPAEOASpsbAAAAHicLcYxCoNAAADBORVCQNLYpLRPnzdY6wssDq8QlUMLfx+UTLEsKl/BJajvXgoPtVKonoK35v+Fl8+Q1ry33bmluPRxOuYxGySrbNfqnDZJtOhFk8NslH81Aw/EeJxjYGLAD0DyAgAAigAVAA==) format("woff"); }
 /* Arial at the brand font's width, so text does not re-wrap when the font arrives */
 @font-face { font-family: "Host Fallback"; src: local("Arial"); size-adjust: 104%; ascent-override: 98%; descent-override: 31%; line-gap-override: 0%; }
-html { background: #080312; color: var(--ink); font: 400 17px/1.55 "Host Grotesk Variable", "Host Fallback", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+html { background: #080312; color: var(--ink); font: 400 17px/1.55 "Short Hyphen", "Host Grotesk Variable", "Host Fallback", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
 body { overflow-x: clip; -webkit-font-smoothing: antialiased; }
 img, svg, canvas { display: block; max-width: 100%; }
 img { height: auto; }
@@ -56,7 +59,7 @@ section { position: relative; }
 .under { position: relative; z-index: 1; } .over { position: relative; z-index: 3; }
 .duo { display: grid; grid-template-columns: minmax(0, 1fr); } .gl .duo > * { grid-area: 1/1; }
 .gl .pin { position: sticky; top: 0; height: 100svh; align-self: start; overflow: clip; }
-.kicker { font: 600 clamp(17px, 1.3vw, 21px)/1.3 "Host Grotesk Variable", "Host Fallback", sans-serif; letter-spacing: 0; }
+.kicker { font: 600 clamp(17px, 1.3vw, 21px)/1.3 "Short Hyphen", "Host Grotesk Variable", "Host Fallback", sans-serif; letter-spacing: 0; }
 .mask { display: inline-block; overflow: clip; overflow-clip-margin: .06em; vertical-align: top; white-space: pre; }
 .mask > span { display: inline-block; }
 .gl .swap .mask > span { transform: translateY(112%); transition: transform .75s var(--out); }

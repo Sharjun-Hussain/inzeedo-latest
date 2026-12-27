@@ -588,11 +588,11 @@
   ],
   [
    "p",
-   "<strong>Warning:</strong> deletion is permanent. Export any ledgers or reports you need before submitting a request — deleted data cannot be recovered."
+   "<strong>Warning:</strong> deletion is permanent. Export any ledgers or reports you need before submitting a request. Deleted data cannot be recovered."
   ],
   [
    "h2",
-   "2. Option A — Delete Inside the App (Fastest)"
+   "2. Option A: Delete Inside the App (Fastest)"
   ],
   [
    "p",
@@ -616,7 +616,7 @@
   ],
   [
    "h2",
-   "3. Option B — Request Deletion Online"
+   "3. Option B: Request Deletion Online"
   ],
   [
    "form",
@@ -624,7 +624,7 @@
   ],
   [
    "h2",
-   "4. Option C — Request by Email"
+   "4. Option C: Request by Email"
   ],
   [
    "p",
@@ -714,7 +714,7 @@
   ],
   [
    "li",
-   "Ensure the ledger entries you record are accurate and lawful — you remain responsible for the correctness of your own books."
+   "Ensure the ledger entries you record are accurate and lawful. You remain responsible for the correctness of your own books."
   ],
   [
    "li",
@@ -786,7 +786,7 @@
   ],
   [
    "li",
-   "Cloud backup syncs your records so you can restore them when switching devices — but you should still export important reports (PDF) regularly for your own records."
+   "Cloud backup syncs your records so you can restore them when switching devices, but you should still export important reports (PDF) regularly for your own records."
   ],
   [
    "li",
@@ -794,7 +794,7 @@
   ],
   [
    "li",
-   "You may request complete deletion of your account and all associated data at any time through our <a href=\"/privacy-policy/ledger-lk/account-deletion\">account-deletion page</a>. Export anything you need first — deletion is permanent."
+   "You may request complete deletion of your account and all associated data at any time through our <a href=\"/privacy-policy/ledger-lk/account-deletion\">account-deletion page</a>. Export anything you need first. Deletion is permanent."
   ],
   [
    "h2",
@@ -826,11 +826,11 @@
   ],
   [
    "li",
-   "We are <strong>not liable</strong> for any indirect, incidental, or consequential losses — including lost profits, lost business, or ledger inaccuracies arising from your own entries, device failure, or events beyond our control."
+   "We are <strong>not liable</strong> for any indirect, incidental, or consequential losses, including lost profits, lost business, or ledger inaccuracies arising from your own entries, device failure, or events beyond our control."
   ],
   [
    "li",
-   "Our total liability for any claim relating to the app shall not exceed the amounts you paid us (if any) in the 12 months preceding the claim — or LKR 5,000 where no fees were paid."
+   "Our total liability for any claim relating to the app shall not exceed the amounts you paid us (if any) in the 12 months preceding the claim, or LKR 5,000 where no fees were paid."
   ],
   [
    "p",
