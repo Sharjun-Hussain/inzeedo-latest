@@ -37,7 +37,7 @@ Registration is required once your taxable supplies pass LKR 60 million in a yea
 
 ![VAT limit of 60 million rupees beside the SSCL limit of 36 million rupees](/blog/vat-sscl-limits.webp "Not sure if you must register? We explain both limits.")
 
-Read more in [VAT and SSCL limits in 2026](/blog/vat-registration-threshold-sri-lanka).
+Read more in [VAT and SSCL limits in 2026](/blog/vat-registration-threshold-sri-lanka) and [how to calculate SSCL in Sri Lanka](/blog/sscl-calculation-sri-lanka).
 
 ## Every field you need
 

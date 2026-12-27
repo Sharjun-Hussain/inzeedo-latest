@@ -66,5 +66,34 @@ const Gateway = () => <Calc title="What a month of card payments costs" text="Lo
   rows={({ sales }) => [["PayHere Lite, 3.30%", sales > 200000 ? "Over the limit" : lkr(sales * .033)], ["PayHere Plus, 2.99% and LKR 3,990", sales > 3000000 ? "Over the limit" : lkr(sales * .0299 + 3990)], ["PayHere Premium, 2.69% and LKR 9,990", lkr(sales * .0269 + 9990)], ["WEBXPAY Starter, 3.80% and LKR 10,000 a year", lkr(sales * .038 + 10000 / 12)], "Setup fees, taxes on the fees and foreign cards are not included. Ask for a written quote before you sign."]} />;
 const Reorder = () => <Calc title="When should you order again?" text="Your reorder level for one item." fields={[["day", "Sold in a day", 6], ["wait", "Days until delivery", 5], ["safe", "Extra days to be safe", 2]]}
   rows={({ day, wait, safe }) => [["Used while you wait", `${Math.ceil(day * wait)} pieces`], ["Safety stock", `${Math.ceil(day * safe)} pieces`], ["Order when you have", `${Math.ceil(day * (wait + safe))} left`, true]]} />;
-const ALL = { serial: Serial, compare: Compare, margin: Margin, salary: Salary, gateway: Gateway, reorder: Reorder };
+const SSCL_KINDS = [
+  ["retail", "Shop (retail or wholesale)", 0.5, "1.25%"],
+  ["dist", "Registered distributor", 0.25, "0.625%"],
+  ["make", "Manufacturer", 0.85, "2.125%"],
+  ["service", "Service or import", 1, "2.5%"],
+];
+function Sscl() {
+  const [kind, setKind] = useState("retail"), [sales, setSales] = useState("4000000");
+  const [, , share, eff] = SSCL_KINDS.find(([id]) => id === kind);
+  const gross = Math.max(0, +sales || 0), liable = gross * share, sscl = liable * 0.025, sub = gross + sscl, vat = sub * 0.18;
+  return (
+    <Box className="d-calc" title="SSCL calculator for Sri Lanka" text="Pick your business type and enter taxable sales (excluding VAT and exempt goods).">
+      <div className="choice" role="group" aria-label="Business type">
+        {SSCL_KINDS.map(([id, label]) => <button key={id} type="button" aria-pressed={kind === id} onClick={() => setKind(id)}>{label}</button>)}
+      </div>
+      <div className="fields">
+        <label className="num"><span>Taxable sales in rupees (LKR)</span><input type="number" min="0" step="any" inputMode="decimal" value={sales} onChange={(e) => setSales(e.target.value)} /></label>
+      </div>
+      <div className="sums" aria-live="polite">
+        <p><span>Liable turnover ({Math.round(share * 100)}% of sales)</span><b>{lkr(liable)}</b></p>
+        <p className="sum"><span>SSCL payable (2.5% of liable turnover)</span><b>{lkr(sscl)}</b></p>
+        <p><span>Effective rate on total sales</span><b>{eff}</b></p>
+        <p><span>If passed on before 18% VAT, VAT is</span><b>{lkr(vat)}</b></p>
+        <p><span>Total bill with SSCL and 18% VAT</span><b>{lkr(sub + vat)}</b></p>
+        <p className="says">Exempt goods, bad debts and fuel at filling stations are excluded. This is a guide: confirm your rate and product list with your accountant.</p>
+      </div>
+    </Box>
+  );
+}
+const ALL = { serial: Serial, compare: Compare, margin: Margin, salary: Salary, gateway: Gateway, reorder: Reorder, sscl: Sscl };
 export default function Tool({ id }) { const T = ALL[id]; return <T />; }

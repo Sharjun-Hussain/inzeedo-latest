@@ -23,7 +23,7 @@ sources:
   - ["Inland Revenue Department, Value Added Tax", "https://www.ird.gov.lk/en/type%20of%20taxes/sitepages/value%20added%20tax%20(vat).aspx"]
   - ["RealCloud, SSCL explained, checked December 2026", "https://realcloud.lk/guides/tax/sscl-explained/"]
   - ["Rolvix, VAT and SSCL in 2026", "https://rolvix.lk/blog/vat-sscl-thresholds-sri-lanka-2026"]
-related: [tax-invoice-format-sri-lanka, epf-etf-calculation-sri-lanka]
+related: [tax-invoice-format-sri-lanka, sscl-calculation-sri-lanka, epf-etf-calculation-sri-lanka]
 ---
 Search for the VAT limit and you will find two answers: 60 million and 36 million. Both numbers are real. They belong to two different taxes, and one of them was only a plan.
 
@@ -52,7 +52,7 @@ Importers have their own rule. The IRD says that people who import or export goo
 
 **Small grocery, LKR 1.8 million a month.** That is 5.4 million in a quarter and 21.6 million a year. Under both limits. Nothing to register, but keep the records.
 
-**Busy supermarket, LKR 4 million a month.** That is 12 million in a quarter. Under the VAT limit, over the SSCL limit. The levy is 4,000,000 x 50% x 2.5% = **LKR 50,000 a month**.
+**Busy supermarket, LKR 4 million a month.** That is 12 million in a quarter. Under the VAT limit, over the SSCL limit. The levy is 4,000,000 x 50% x 2.5% = **LKR 50,000 a month**. See more examples and a calculator in [how to calculate SSCL in Sri Lanka](/blog/sscl-calculation-sri-lanka).
 
 **Wholesaler, LKR 6 million a month.** That is 18 million in a quarter. Over both limits.
 

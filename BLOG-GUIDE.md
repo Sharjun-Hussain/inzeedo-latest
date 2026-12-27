@@ -220,6 +220,7 @@ Add a line here with each new article.
 | epf etf calculation sri lanka | epf-etf-calculation-sri-lanka |
 | tax invoice format sri lanka | tax-invoice-format-sri-lanka |
 | vat registration threshold sri lanka 2026 | vat-registration-threshold-sri-lanka |
+| sscl calculation sri lanka | sscl-calculation-sri-lanka |
 | website price in sri lanka | website-price-sri-lanka |
 | payment gateway sri lanka | payment-gateway-sri-lanka |
 | how to sell on daraz sri lanka | how-to-sell-on-daraz-sri-lanka |
