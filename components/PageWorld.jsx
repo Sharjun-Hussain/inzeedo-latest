@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { TONES } from "@/lib/world/palettes";
 import { realGpu } from "@/lib/world/gpu";
 
-const SRC = { desktop: "/app/profit.webp", pos: "/app/pos.webp", codesk: "/brand/codesk.webp", ivtc: "/work/ivtc.webp", wedhub: "/work/wedhub.webp", wedhubPhone: "/work/wedhub-phone.webp", jannahPhone: "/work/jannah-phone.webp" };
+const SRC = { desktop: "/app/profit.webp", pos: "/app/pos.webp", codesk: "/brand/codesk.webp", ivtc: "/work/ivtc.webp", wedhub: "/work/wedhub.webp", wedhubPhone: "/work/wedhub-phone.webp", jannahPhone: "/work/jannah-fizz-phone.webp" };
 
 /* Inner pages: a living colour field, plus one 3D object beside the page title when the page has one.
    three.js is only downloaded for pages with an object. */

@@ -4,7 +4,7 @@ import TownMap from "@/components/TownMap";
 import IslandMap from "@/components/IslandMap";
 import { PLACES, place } from "@/lib/places";
 import { CASES, page } from "@/lib/pages";
-import { SITE, ask, meta } from "@/lib/site";
+import { SITE, ask, meta, shot } from "@/lib/site";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => PLACES.map((p) => ({ town: p.slug }));
@@ -41,7 +41,7 @@ export default async function Town({ params }) {
 
       <section className="proof">
         <a href={`/portfolio/${job.slug}`}>
-          <div className="proof-img"><Image src={`/work/${job.id}.webp`} alt="" width={1600} height={1000} sizes="(min-width: 900px) 60vw, 100vw" /></div>
+          <div className="proof-img"><Image src={`${shot(job.id)}.webp`} alt="" width={1600} height={1000} sizes="(min-width: 900px) 60vw, 100vw" /></div>
           <div><h2>{job.name}</h2><p>{job.line}</p><span className="link">Read the project</span></div>
         </a>
       </section>

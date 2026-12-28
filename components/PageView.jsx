@@ -3,7 +3,7 @@ import Shell, { Crumbs } from "@/components/Shell";
 import Demo from "@/components/Demos";
 import Apps from "@/components/Apps";
 import PostCards from "@/components/PostCards";
-import { SITE, ask } from "@/lib/site";
+import { SITE, ask, shot } from "@/lib/site";
 import { CASES, PARENT, kind, lkr, page } from "@/lib/pages";
 import { forPage } from "@/lib/blog";
 
@@ -76,7 +76,7 @@ export default function PageView({ p }) {
       {job && (
         <section className="proof">
           <a href={`/portfolio/${job.slug}`}>
-            <div className="proof-img"><Image src={`/work/${job.id}.webp`} alt="" width={1600} height={1000} sizes="(min-width: 900px) 60vw, 100vw" /></div>
+            <div className="proof-img"><Image src={`${shot(job.id)}.webp`} alt="" width={1600} height={1000} sizes="(min-width: 900px) 60vw, 100vw" /></div>
             <div><h2>{job.name}</h2><p>{job.line}</p><span className="link">Read the project</span></div>
           </a>
         </section>

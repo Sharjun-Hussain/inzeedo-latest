@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Shell, { Crumbs } from "@/components/Shell";
 import { CASES } from "@/lib/pages";
-import { SITE, meta } from "@/lib/site";
+import { SITE, meta, shot } from "@/lib/site";
 
-const LONG = { jannah: 2650, ivtc: 3000, wedhub: 1480, foreign: 1500, igen: 3000 }, PHONE = { jannah: 3000, ivtc: 3000, wedhub: 2680, foreign: 3000, igen: 3000 };
+const LONG = { jannah: 3750, ivtc: 3000, wedhub: 1480, foreign: 1500, igen: 3000 }, PHONE = { jannah: 3894, ivtc: 3000, wedhub: 2680, foreign: 3000, igen: 3000 };
 const find = (s) => CASES.find((c) => c.slug === s);
 export const dynamicParams = false;
 export const generateStaticParams = () => CASES.map((c) => ({ client: c.slug }));
@@ -19,8 +19,8 @@ export default async function Case({ params }) {
     <Shell tone={c.tone} trail={[["Work", "/portfolio"], [c.name, `/portfolio/${c.slug}`]]} ld={ld}>
       <section className="top-line"><Crumbs trail={[["Work", "/portfolio"]]} /><h1>{c.h1}</h1><p>{c.line} <a href={c.url} target="_blank" rel="noopener">Visit {site}</a></p></section>
       <section className="reels" aria-label={`${c.name} website`}>
-        <div className="reel"><span>{site}</span><div className="reel-in"><Image src={`/work/${c.id}-long.webp`} alt={`Home page of the ${c.name} website on a computer`} width={1200} height={LONG[c.id]} sizes="(min-width: 900px) 70vw, 100vw" priority /></div></div>
-        <div className="reel reel-phone"><div className="reel-in"><Image src={`/work/${c.id}-phone-long.webp`} alt={`${c.name} website on a phone`} width={600} height={PHONE[c.id]} sizes="(min-width: 900px) 20vw, 60vw" /></div></div>
+        <div className="reel"><span>{site}</span><div className="reel-in"><Image src={`${shot(c.id)}-long.webp`} alt={`Home page of the ${c.name} website on a computer`} width={1200} height={LONG[c.id]} sizes="(min-width: 900px) 70vw, 100vw" priority /></div></div>
+        <div className="reel reel-phone"><div className="reel-in"><Image src={`${shot(c.id)}-phone-long.webp`} alt={`${c.name} website on a phone`} width={600} height={PHONE[c.id]} sizes="(min-width: 900px) 20vw, 60vw" /></div></div>
       </section>
       <section className="story"><h2>{c.before ? "Before" : "The shop"}</h2><p className="read">{c.before || c.about}</p></section>
       <section className="list built" aria-labelledby="b-h"><h2 id="b-h">What we built</h2><ul>{c.built.map(([a, b]) => <li key={a}><h3>{a}</h3><p>{b}</p></li>)}</ul></section>

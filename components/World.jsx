@@ -5,7 +5,7 @@ import { realGpu } from "@/lib/world/gpu";
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-const SRC = { desktop: "/app/profit.webp", pos: "/app/pos.webp", codesk: "/brand/codesk.webp", ivtc: "/work/ivtc.webp", wedhub: "/work/wedhub.webp", jannah: "/work/jannah.webp", wedhubPhone: "/work/wedhub-phone.webp", jannahPhone: "/work/jannah-phone.webp", customers: "/app/customers.webp" };
+const SRC = { desktop: "/app/profit.webp", pos: "/app/pos.webp", codesk: "/brand/codesk.webp", ivtc: "/work/ivtc.webp", wedhub: "/work/wedhub.webp", jannah: "/work/jannah-fizz.webp", wedhubPhone: "/work/wedhub-phone.webp", jannahPhone: "/work/jannah-fizz-phone.webp", customers: "/app/customers.webp" };
 
 /* One 3D scene behind the whole page. Each section with data-stage drives its own part of it.
    Without WebGL, or with reduced motion, the page stays a normal static layout. */

@@ -7,7 +7,7 @@ import { StarPattern, Building } from "@/components/Drawings";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import Person from "@/components/Person";
-import { SITE, SERVICES, WORK, PRODUCTS, STEPS, TEAM, CODESK, ask } from "@/lib/site";
+import { SITE, SERVICES, WORK, PRODUCTS, STEPS, TEAM, CODESK, ask, shot } from "@/lib/site";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -77,7 +77,7 @@ export default function Home() {
             <div className="case-list" data-set>
               {WORK.map((w) => (
                 <article key={w.id}>
-                  <Image className="flat" src={`/work/${w.id}.webp`} alt={`${w.name} website home page`} width={1600} height={1000} sizes="100vw" />
+                  <Image className="flat" src={`${shot(w.id)}.webp`} alt={`${w.name} website home page`} width={1600} height={1000} sizes="100vw" />
                   <h3>{w.name}</h3>
                   <p><strong>{w.kind}.</strong> {w.text}</p>
                   <div className="row"><a className="btn" href={w.href}>Read the project</a><a className="link" href={w.url} target="_blank" rel="noopener">Visit {w.url.replace("https://", "")}</a></div>
