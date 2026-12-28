@@ -21,7 +21,7 @@ const jsonLd = {
       address: { "@type": "PostalAddress", streetAddress: SITE.address.street, addressLocality: SITE.address.city, addressRegion: SITE.address.region, addressCountry: "LK" },
       openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "08:30", closes: "18:30" },
       areaServed: "Sri Lanka", sameAs: SITE.social.map((s) => s[1]),
-      founder: TEAM.map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.job })),
+      founder: TEAM.filter((p) => p.job).map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.job })),
       makesOffer: SERVICES.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, description: s.text } })),
     },
     { "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, publisher: { "@id": `${SITE.url}/#organization` }, inLanguage: "en" },
@@ -61,6 +61,7 @@ export default function Home() {
               {SERVICES.map((s) => (
                 <article key={s.id}>
                   <h3>{s.name.split(" ").map((w, i) => <span className="mask" key={i}><span>{w} </span></span>)}</h3>
+                  <div className="svc-art"><Image src={`/services/${s.id}.webp`} alt="" fill sizes="(max-aspect-ratio: 19/20) min(92vw, 560px), 46vw" /></div>
                   <p>{s.text}</p>
                   <ul>{s.points.map((p) => <li key={p}>{p}</li>)}</ul>
                   <p className="svc-more"><a className="link" href={s.href}>More about {s.name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}</a></p>
@@ -141,9 +142,9 @@ export default function Home() {
 
         <section id="team" className="team" data-stage="team" aria-labelledby="team-h">
           <div className="pin over">
-            <h2 id="team-h">Four founders,{" "}<br />one team</h2>
+            <h2 id="team-h">Three founders,{" "}<br />one team</h2>
             <ul className="people">
-              {TEAM.map((p) => <li key={p.id} data-tilt className={`t-${p.id}`}><Person p={p} as="h3" sizes="(min-width: 900px) 24vw, 86vw" /></li>)}
+              {TEAM.map((p) => <li key={p.id} data-tilt className={`t-${p.id}`}><Person p={p} as="h3" sizes="(min-width: 900px) 18vw, 86vw" /></li>)}
             </ul>
           </div>
         </section>

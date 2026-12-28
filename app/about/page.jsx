@@ -2,7 +2,7 @@ import Shell from "@/components/Shell";
 import Person from "@/components/Person";
 import { SITE, TEAM, meta } from "@/lib/site";
 
-export const metadata = meta({ title: "About Us: a Software Company in Sainthamaruthu", desc: "Inzeedo is a software company in Sainthamaruthu, Sri Lanka, led by its four founders. Meet them and see how we work.", path: "/about" });
+export const metadata = meta({ title: "About Us: a Software Company in Sainthamaruthu", desc: "Inzeedo is a software company in Sainthamaruthu, Sri Lanka, led by its three founders. Meet them and see how we work.", path: "/about" });
 const HOW = [
   ["We listen first", "We watch how the work is done before we suggest anything. The best answer is sometimes smaller than what was asked for."],
   ["You talk to engineers", "There is no call centre. The person who answers can open the code and fix it."],
@@ -13,9 +13,9 @@ const HOW = [
 export default function About() {
   return (
     <Shell tone="violet" trail={[["About", "/about"]]}>
-      <section className="top-line"><h1>Four founders in a small town, building software for busy people</h1></section>
+      <section className="top-line"><h1>Three founders in a small town, building software for busy people</h1></section>
       <ul className="crew" id="team">
-        {TEAM.map((p, i) => <li key={p.id} className={`t-${p.id}`}><Person p={p} sizes="(min-width: 900px) 24vw, 46vw" priority={i < 2} /></li>)}
+        {TEAM.map((p, i) => <li key={p.id} className={`t-${p.id}`}><Person p={p} sizes="(min-width: 900px) 32vw, 92vw" priority={i < 2} /></li>)}
       </ul>
       <section className="founder" aria-labelledby="f-h">
         <h2 id="f-h">A message from our founder</h2>
@@ -26,7 +26,7 @@ export default function About() {
           <footer>Sharjoon<span>Founder and CEO</span></footer>
         </blockquote>
       </section>
-      <section className="story"><p className="read">Inzeedo is a registered company in Sainthamaruthu, on the east coast of Sri Lanka. We build software for shops, distributors, campuses and masjids around us, and for clients who have never seen our office. The four founders work every day beside the rest of the team.</p></section>
+      <section className="story"><p className="read">Inzeedo is a registered company in Sainthamaruthu, on the east coast of Sri Lanka. We build software for shops, distributors, campuses and masjids around us, and for clients who have never seen our office. The three founders work every day beside the rest of the team.</p></section>
       <section className="list" aria-labelledby="h-h"><h2 id="h-h">How we treat your project</h2><ul>{HOW.map(([a, b]) => <li key={a}><h3>{a}</h3><p>{b}</p></li>)}</ul></section>
       <section className="facts" aria-labelledby="c-h">
         <h2 id="c-h">Company details</h2>

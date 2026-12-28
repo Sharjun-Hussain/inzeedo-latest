@@ -41,11 +41,12 @@ export default function Motion() {
           const sets = [...sec.querySelectorAll("[data-set]")].map((s) => [...s.children]);
           const n = sets[0].length, set = (i) => sets.forEach((l) => l.forEach((e, k) => { e.classList.toggle("on", k === i); e.classList.toggle("past", k < i); }));
           const gauge = sec.querySelector(".ticks, .bar"); // only the meter needs the number: setting it on the section restyles everything inside
-          let cur = 0; set(0);
+          let cur = 0; set(0); if (!wide && gauge?.classList.contains("ticks")) gauge.style.setProperty("--p", 1 / n);
           swaps.push(() => sets.flat().forEach((e) => e.classList.remove("on", "past")));
           ScrollTrigger.create({ trigger: sec, start: "top top", end: "bottom bottom", onUpdate: (s) => {
-            gauge?.style.setProperty("--p", s.progress.toFixed(3));
-            const i = Math.round(s.progress * (n - 1)); if (i !== cur) set((cur = i));
+            const i = Math.round(s.progress * (n - 1)), moved = i !== cur; if (moved) set((cur = i));
+            // Upright phones: the small marks fill one by one, so they are painted six times and not on every frame.
+            if (wide || !gauge?.classList.contains("ticks")) gauge?.style.setProperty("--p", s.progress.toFixed(3)); else if (moved) gauge.style.setProperty("--p", (i + 1) / n);
           } });
         });
 
@@ -70,8 +71,8 @@ export default function Motion() {
           const people = all(".people li"), fan = gsap.timeline({ scrollTrigger: scrub(".team", "top 45%", "bottom bottom", 0.5) });
           people.forEach((p, i) => {
             const k = i - (people.length - 1) / 2;
-            gsap.set(p, { zIndex: 5 - Math.round(Math.abs(k)) });
-            fan.fromTo(p, { x: k * 10, y: 260, rotate: k * 2.5, scale: 0.8 }, { x: () => k * innerWidth * 0.2, y: Math.abs(k) ** 1.7 * innerHeight * 0.02, rotate: k * 4, scale: 1, ease: "power2.out", duration: 1 }, 0);
+            gsap.set(p, { zIndex: 9 - Math.round(Math.abs(k)) });
+            fan.fromTo(p, { x: k * 10, y: 260, rotate: k * 2.5, scale: 0.8 }, { x: () => k * innerWidth * Math.min(0.2, 0.78 / (people.length - 1)), y: Math.abs(k) ** 1.7 * innerHeight * 0.02, rotate: k * (people.length > 4 ? 2.6 : 4), scale: 1, ease: "power2.out", duration: 1 }, 0);
           });
           fan.to({}, { duration: 0.35 });
         } else {

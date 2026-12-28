@@ -89,6 +89,16 @@ section { position: relative; }
 .svc-list h3 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.02; letter-spacing: -.045em; }
 .svc-list p { max-width: 32ch; font-size: clamp(17px, 1.45vw, 23px); line-height: 1.38; }
 .gl .svc-list article { position: absolute; inset: 0 auto 0 0; width: 46%; padding: 70px 0 0 var(--pad); display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+/* Phones and upright tablets get a picture of each object: live 3D there costs too much while scrolling (see LITE in World.jsx) */
+.svc-art { display: none; position: relative; order: -1; } .svc-art img { object-fit: contain; }
+.flat .svc-art { display: block; width: min(100%, 420px); aspect-ratio: 4/3; }
+@media (max-aspect-ratio: 19/20), (hover: none) and (max-height: 520px) {
+  .gl .svc-art { display: block; transform: translateX(45%) rotate(8deg) scale(.82); transition: transform .6s var(--out); }
+  .gl .past .svc-art { transform: translateX(-45%) rotate(-8deg) scale(.82); } .gl .on .svc-art { transform: none; }
+  /* One movement for the whole text. Moving every word and line on its own made cheap phones stutter. */
+  .gl .svc-list article { opacity: 0; visibility: hidden; transition: opacity .25s, visibility 0s .25s; } .gl .svc-list .on { opacity: 1; visibility: visible; transition-delay: .08s, 0s; }
+  .gl .services .svc-list article .mask > span, .gl .services .svc-list article > p, .gl .services .svc-list article > ul { opacity: 1; transform: none; transition: none; }
+}
 .svc-list ul { display: flex; flex-wrap: wrap; gap: 8px; }
 .svc-list li { border: 1px solid #ffffff66; border-radius: 99px; padding: 7px 15px; font-size: 16px; font-weight: 500; }
 .gl .swap article > p, .gl .swap article > ul, .gl .steps li > p { opacity: 0; transform: translateY(26px); transition: opacity .3s, transform .6s var(--out); }
@@ -177,7 +187,7 @@ article:hover > .b-in::after { opacity: 1; }
 .people li:hover img { scale: 1.06; }
 .person > div { position: absolute; inset: auto 0 0; padding: 70px 22px 20px; background: linear-gradient(#0000, #0b0216e0); }
 .person h3 { font-size: clamp(24px, 2.2vw, 36px); padding-bottom: 4px; }
-.t-sharjoon { --tone: #ff7a3c; } .t-insath { --tone: #8d3bff; } .t-sarafath { --tone: #c4247f; }
+.t-sharjoon { --tone: #ff7a3c; } .t-ruman { --tone: #7a35e8; } .t-afsir { --tone: #0b7a6c; } .t-zifan { --tone: #b8500f; } .t-sarafath { --tone: #c4247f; }
 .initials { position: absolute; inset: 0 0 22%; display: grid; place-items: center; font-size: clamp(64px, 7vw, 130px); letter-spacing: -.06em; } .t-sarafan { --tone: #4a5cff; }
 
 /* contact */
@@ -231,7 +241,8 @@ address a { display: inline-block; padding: 6px 0; font-size: clamp(19px, 1.55vw
 @media not all and (max-aspect-ratio: 19/20) {
   .gl .team { height: 230svh; }
   .gl .people { display: block; padding: 0; }
-  .gl .people li { position: absolute; width: min(19vw, 46svh); left: calc(50% - min(9.5vw, 23svh)); bottom: 15svh; }
+  .gl .people li { position: absolute; width: min(15vw, 46svh); left: calc(50% - min(7.5vw, 23svh)); bottom: 20svh; }
+  .gl .people .person > div { padding: 60px 16px 16px; } .gl .people h3 { font-size: clamp(16px, 1.6vw, 30px); line-height: 1.1; } .gl .people p { font-size: clamp(14px, 1.05vw, 18px); line-height: 1.3; }
 }
 @media (max-aspect-ratio: 19/20) {
   .nav, .desk { display: none; } .burger { display: block; }
@@ -241,7 +252,8 @@ address a { display: inline-block; padding: 6px 0; font-size: clamp(19px, 1.55vw
   .about { padding: 20svh var(--pad) 30svh; }
   .services .kicker, .work .kicker, .steps .kicker { padding-top: 92px; }
   .flat .hero .pin { background-position: 50% 13svh; background-size: min(78vw, 42svh); align-items: flex-end; }
-  .gl .svc-list article { inset: auto 0 4svh; width: auto; padding: 0 var(--pad); gap: 14px; }
+  .gl .svc-list article { inset: 128px 0 4svh; width: auto; padding: 0 var(--pad); gap: 14px; justify-content: flex-end; }
+  .gl .svc-art { flex: 1 1 0; min-height: 0; width: min(100%, 560px); align-self: center; margin-bottom: 10px; }
   .svc-list ul { gap: 6px; } .svc-list li { font-size: 15px; padding: 5px 12px; }
   .gl .ticks { top: 30%; right: 10px; gap: 5px; } .ticks i { height: 20px; width: 3px; }
   .gl .case-list article { grid-template-columns: 1fr; justify-items: start; gap: 12px; }
@@ -258,7 +270,7 @@ address a { display: inline-block; padding: 6px 0; font-size: clamp(19px, 1.55vw
   .team h2 { padding-top: 20svh; }
   .gl .people { display: block; padding-bottom: 14svh; }
   .gl .people li { position: sticky; top: calc(88px + var(--n, 0px)); margin-bottom: 24px; }
-  .people li:nth-child(2) { --n: 10px; } .people li:nth-child(3) { --n: 20px; } .people li:nth-child(4) { --n: 30px; }
+  .people li:nth-child(2) { --n: 10px; } .people li:nth-child(3) { --n: 20px; } .people li:nth-child(4) { --n: 30px; } .people li:nth-child(5) { --n: 40px; } .people li:nth-child(6) { --n: 50px; }
   .person { max-height: 70svh; width: 100%; }
   .talk { grid-template-columns: minmax(0, 1fr); gap: 34px; } .chat { grid-row: auto; grid-column: auto; position: relative; top: 0; }
   .chat-in { border-radius: 26px; } .chat-body { min-height: 190px; } .picks { gap: 8px; padding-top: 14px; } .picks span { padding: 10px 16px; }
@@ -274,7 +286,7 @@ address a { display: inline-block; padding: 6px 0; font-size: clamp(19px, 1.55vw
   .hero-copy > p { font-size: 16px; line-height: 1.45; padding: 12px 0 14px; }
   .gl .svc-list ul, .codesk-text > p { display: none; }
   .gl .services .kicker, .gl .steps .kicker { opacity: 0; }
-  .svc-list h3 { font-size: 32px; } .gl .svc-list article { gap: 10px; bottom: 5svh; }
+  .svc-list h3 { font-size: 32px; } .gl .svc-list article { gap: 10px; inset: 84px 0 5svh; }
   .case-list p { font-size: 16px; line-height: 1.4; }
   .detail { display: none; } .deck figure { padding: 0; } .codesk .pin { padding-top: 80px; gap: 24px; } .codesk h2 { padding-bottom: 12px; } .gl .codesk-caps { padding-bottom: 0; }
 }
@@ -283,12 +295,13 @@ address a { display: inline-block; padding: 6px 0; font-size: clamp(19px, 1.55vw
   .hero h1, .svc-list h3 { font-size: 34px; } .hero-copy > p { padding: 12px 0; font-size: 16px; max-width: 38ch; }
   .hero .pin { padding: 76px var(--pad) 12px; }
   .services .kicker, .work .kicker, .steps .kicker { padding-top: 74px; }
-  .gl .svc-list article { gap: 10px; padding-top: 90px; } .svc-list p { font-size: 16px; } .svc-list li { font-size: 14px; padding: 3px 11px; }
+  .gl .svc-list article { gap: 10px; padding-top: 90px; }
+  .gl .svc-art { position: absolute; top: 84px; bottom: 14px; left: calc(100% + 3vw); width: 46vw; } .svc-list p { font-size: 16px; } .svc-list li { font-size: 14px; padding: 3px 11px; }
   .codesk .pin { padding: 74px var(--pad) 12px; grid-template-columns: 1fr 1.6fr; } .codesk-text > p { display: none; } .codesk h2 { font-size: 30px; padding-bottom: 12px; } .codesk-caps h3 { padding-bottom: 4px; }
   .deck-wrap small { padding-top: 8px; }
   .case-list p { display: none; } .gl .case-list article { grid-template-columns: 1fr auto; }
   .steps h3 { font-size: 44px; } .team h2 { font-size: 26px; padding-top: 78px; } .team h2 br { display: none; }
-  .person > div { padding: 40px 12px 10px; } .person h3 { font-size: 18px; } .person p { font-size: 14px; }
+  .person > div { padding: 40px 12px 10px; } .person h3 { font-size: 18px; } .person p { font-size: 14px; } .gl .people .person > div { padding: 30px 10px 10px; } .gl .people h3 { font-size: 14px; } .gl .people p { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
