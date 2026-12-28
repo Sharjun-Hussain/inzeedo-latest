@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ask } from "@/lib/site";
 import { PRICES, lkr } from "@/lib/pages";
@@ -197,6 +197,84 @@ function Order({ hops: HOPS = STORE_HOPS, title = "Send one order through", text
   );
 }
 
+/* ---------- WhatsApp orders: one vague chat becomes a complete order ---------- */
+const WA_ORDERS = [
+  {
+    id: "1043", customer: "Fathima", place: "Kalmunai", label: "Cake",
+    greeting: "Vanakkam, do you have a butter cake for tomorrow?",
+    steps: [
+      ["What do you need, and how many?", "One 2 lb butter cake.", "Item and quantity", "Butter cake, 2 lb × 1"],
+      ["When do you need it?", "Tomorrow at 10 a.m., for pickup.", "Date and time", "Tomorrow, 10:00 a.m."],
+      ["Pickup or delivery? Where?", "I will pick it up at the shop.", "Pickup or delivery", "At the shop"],
+      ["How will you pay?", "LKR 500 advance by bank transfer.", "Payment", "LKR 500 advance, rest on pickup"],
+      ["Is LKR 3,200 in total okay?", "Yes, LKR 3,200 is fine.", "Total agreed", "LKR 3,200"],
+    ],
+    confirm: "Confirmed, Fathima: 1 butter cake (2 lb), pickup tomorrow at 10 a.m. Total LKR 3,200. LKR 500 advance by bank transfer, LKR 2,700 on pickup. Thank you.",
+    note: "Order #1043 is in the book. The cake goes on tomorrow’s baking list.",
+  },
+  {
+    id: "1044", customer: "Nimal", place: "Ampara", label: "Grocery",
+    greeting: "Hello, can you deliver a small grocery pack today?",
+    steps: [
+      ["Which items and how many?", "5 kg samba rice, 1 kg sugar and 2 kg dhal.", "Items and quantity", "Rice 5 kg, sugar 1 kg, dhal 2 kg"],
+      ["When do you need it?", "Today before 5 p.m.", "Date and time", "Today, before 5:00 p.m."],
+      ["Where should we deliver?", "Near the Ampara clock tower, by the school.", "Delivery address", "Ampara, near the clock tower"],
+      ["Cash on delivery or bank transfer?", "Cash on delivery.", "Payment", "Cash on delivery"],
+      ["Items LKR 2,560 and delivery LKR 350, so LKR 2,910. Okay?", "Yes, LKR 2,910 is okay.", "Total with delivery", "LKR 2,910"],
+    ],
+    confirm: "Confirmed, Nimal: rice 5 kg, sugar 1 kg and dhal 2 kg. Delivery today before 5 p.m. near the Ampara clock tower. Items LKR 2,560 plus delivery LKR 350: total LKR 2,910, cash on delivery.",
+    note: "Order #1044 is in the book. Stock is reduced before the van leaves.",
+  },
+  {
+    id: "1045", customer: "Kumar", place: "Colombo", label: "Phone case",
+    greeting: "Hello, do you have a clear case for a Galaxy A16?",
+    steps: [
+      ["Which model and how many?", "One clear case for a Galaxy A16.", "Item and quantity", "Clear case, Galaxy A16 × 1"],
+      ["Post or pickup?", "Post it to Colombo.", "Date and time", "Post tomorrow"],
+      ["Which address and phone number?", "12 Temple Road, Colombo 5. I will send my phone number.", "Address", "12 Temple Road, Colombo 5"],
+      ["Bank transfer or cash on delivery?", "Bank transfer now, with the postage.", "Payment", "Bank transfer before post"],
+      ["Case LKR 1,900 and postage LKR 400, so LKR 2,300. Okay?", "Okay, I will send LKR 2,300.", "Total with postage", "LKR 2,300"],
+    ],
+    confirm: "Confirmed, Kumar: 1 clear case for Galaxy A16. Post tomorrow to 12 Temple Road, Colombo 5. Total with postage LKR 2,300, paid by bank transfer. Please send your phone number for the parcel label.",
+    note: "Order #1045 is in the book. Pack it after the transfer shows in the bank.",
+  },
+];
+function WhatsApp() {
+  const [n, setN] = useState(0), [step, setStep] = useState(0), log = useRef(null), o = WA_ORDERS[n], done = step === o.steps.length;
+  useEffect(() => { const el = log.current; if (el) el.scrollTop = el.scrollHeight; }, [step, n]);
+  const pick = (k) => { setN(k); setStep(0); };
+  return (
+    <Demo className="d-wa" title="Turn one chat into a complete order" text="Pick an example customer and press the button. Each question fills one line of the order until nothing is missing.">
+      <div className="wa-groups">
+        <Choice label="Example customer" value={n} onChange={pick} options={WA_ORDERS.map((x, k) => [k, x.label])} />
+        <div className="wa-grid">
+          <div className="wa-phone">
+            <div className="wa-top"><span className="wa-avatar" aria-hidden="true">{o.customer[0]}</span><div><strong>{o.customer}</strong><small>{o.place} · example chat</small></div></div>
+            <div className="wa-log" ref={log} aria-live="polite">
+              <p className="wa-b in">{o.greeting}</p>
+              {o.steps.slice(0, step).map((x, i) => <Fragment key={`${o.id}-${i}`}><p className="wa-b out">{x[0]}</p><p className="wa-b in">{x[1]}</p></Fragment>)}
+              {!done && <p className="wa-typing" aria-hidden="true"><i /><i /><i /></p>}
+            </div>
+          </div>
+          <div className="wa-slip">
+            <div className="wa-slip-top"><span>Order #{o.id}</span><b>{done ? "Complete" : `${step} of ${o.steps.length}`}</b></div>
+            <i className="wa-progress" aria-hidden="true"><b style={{ width: `${step / o.steps.length * 100}%` }} /></i>
+            <ul>
+              {o.steps.map((x, i) => <li key={`${o.id}-${x[2]}`} className={i < step ? "on" : i === step ? "now" : undefined}><span>{x[2]}</span><strong>{i < step ? x[3] : i === step ? x[0] : "To ask"}</strong></li>)}
+            </ul>
+            {done && <p className="wa-saved" role="status"><b>Saved.</b> {o.note}</p>}
+          </div>
+        </div>
+        {done && <div className="wa-confirm" aria-live="polite"><span>Send this confirmation</span><p>{o.confirm}</p></div>}
+        <div className="wa-actions">
+          {done ? <button type="button" className="btn" onClick={() => setStep(0)}>Start again</button> : <button type="button" className="btn" onClick={() => setStep(step + 1)}>{step === 0 ? "Ask the first question" : `Ask question ${step + 1} of ${o.steps.length}`}</button>}
+          <p className="hint">Example customers and example prices.</p>
+        </div>
+      </div>
+    </Demo>
+  );
+}
+
 /* ---------- CoDesk: real screens ---------- */
 const SCREENS = [
   ["pos", "Billing", "Scan, weigh, hold and pay from one screen.", 1600, 746, "CoDesk billing screen with products, a cart and the total to pay"],
@@ -243,5 +321,5 @@ export function PriceList() {
 }
 
 const Visit = () => <Order hops={SHOP_HOPS} title="One visit to a shop" text="Five steps on the phone, finished before you leave the counter." done="The order, payment, balance and invoice are done." />;
-const ALL = { visit: Visit, till: Till, invoice: Invoice, expiry: Expiry, sanda: Sanda, gold: Gold, batch: Batch, warranty: Warranty, certificate: Certificate, order: Order, modules: Modules };
+const ALL = { visit: Visit, till: Till, invoice: Invoice, expiry: Expiry, sanda: Sanda, gold: Gold, batch: Batch, warranty: Warranty, certificate: Certificate, order: Order, modules: Modules, whatsapp: WhatsApp };
 export default function DemoById({ id }) { const D = ALL[id]; return <D />; }

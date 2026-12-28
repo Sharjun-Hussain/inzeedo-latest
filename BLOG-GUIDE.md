@@ -120,7 +120,7 @@ Text starts here.
 | `date` | Day of publishing |
 | `updated` | Add it only when you really changed facts. Never to look fresh |
 | `order` | Order between articles with the same date. Optional |
-| `art` | The drawing on the card: `scan price nest tax zero web blocks offline moon label sheet count pill choose kitchen qr percent book phone gold shop pay parcel limit slip`. Try not to use the one next to it |
+| `art` | The drawing on the card: `scan price nest tax zero web blocks offline moon label sheet count pill choose kitchen qr percent book phone gold shop pay parcel limit slip chat`. Try not to use the one next to it |
 | `page` | The product the article leads to. A page from `lib/pages.js` |
 | `also` | Other pages that show this article |
 | `takeaways`, `faq`, `sources`, `related` | Lists shown on the page. Give at least 3 questions and 2 related articles |
@@ -129,7 +129,7 @@ Text starts here.
 Things you can put in the text, each on its own line:
 
 - `{{tool:margin}}` profit calculator, `{{tool:salary}}` EPF and ETF, `{{tool:gateway}}` card fees, `{{tool:reorder}}` when to order, `{{tool:compare}}` one-time or monthly, `{{tool:serial}}` tax invoice number
-- `{{demo:till}}` `{{demo:invoice}}` `{{demo:expiry}}` `{{demo:sanda}}` `{{demo:gold}}` `{{demo:batch}}` `{{demo:order}}` `{{demo:warranty}}`
+- `{{demo:till}}` `{{demo:invoice}}` `{{demo:expiry}}` `{{demo:sanda}}` `{{demo:gold}}` `{{demo:batch}}` `{{demo:order}}` `{{demo:warranty}}` `{{demo:whatsapp}}`
 
 On a phone, every table row becomes a small card and the first column is its title. So use a table only when the other columns describe the first one. Two separate lists ("buy now" and "can wait") must be two lists, not one table.
 
@@ -225,6 +225,7 @@ Add a line here with each new article.
 | payment gateway sri lanka | payment-gateway-sri-lanka |
 | how to sell on daraz sri lanka | how-to-sell-on-daraz-sri-lanka |
 | mosque accounts, sanda | mosque-accounts-sanda |
+| how to sell on whatsapp sri lanka | how-to-sell-on-whatsapp-sri-lanka |
 
 **Good next questions**
 

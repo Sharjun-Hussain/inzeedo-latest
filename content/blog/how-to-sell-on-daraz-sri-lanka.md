@@ -89,6 +89,6 @@ There are three ways to handle it:
 
 ## When to add your own website
 
-If people start to search for your shop by name, or order again and again, give them a place to buy without commission. Put a small card with your website and WhatsApp number in your shop bag. For Daraz parcels, first check what Daraz allows.
+If people start to search for your shop by name, or order again and again, give them a place to buy without commission. Put a small card with your website and WhatsApp number in your shop bag. For Daraz parcels, first check what Daraz allows. If people message you on WhatsApp, use [the five-question order rule](/blog/how-to-sell-on-whatsapp-sri-lanka) so the order does not get lost.
 
 We connect shops to Daraz, Shopify and their own websites. You can read [how it works](/integrations), or see what [an online store costs](/blog/website-price-sri-lanka).

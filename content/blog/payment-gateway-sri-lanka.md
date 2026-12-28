@@ -64,7 +64,7 @@ Try LKR 100,000, then LKR 1,000,000. Two things become clear:
 
 **What happens with a refund?** Is the fee given back? Usually not. Ask.
 
-**Can they send a payment link?** Very useful if you sell through WhatsApp or Facebook.
+**Can they send a payment link?** Very useful if you sell through [WhatsApp](/blog/how-to-sell-on-whatsapp-sri-lanka) or Facebook.
 
 ## What to prepare before you apply
 
