@@ -77,3 +77,5 @@ A cheque with a later date is also credit. For each one, save the bank, the numb
 **A billing system with credit** is the right step when you print bills anyway. Choose "credit" as the payment, and the balance, the age and the limit are updated from the same bill. In [Inzeedo POS](/pos-system) you can also see it on your phone.
 
 Before you move, clean the book. Sit with it for one evening and write one balance for each person. Tell them the number, and ask if they agree. That evening alone often brings in some money.
+
+If your shop is in Kalmunai, our [POS buyer's guide for Kalmunai](/blog/best-pos-system-in-kalmunai) shows how customer credit fits into the five checks and what a full counter costs.

@@ -82,4 +82,4 @@ Then ask about the things that are often left out: setup, training, entering you
 
 Test two or three systems in the same week. Give each test one point. If two are equal, choose the one whose support person answered the phone faster. After the first month, that matters more than any feature.
 
-If you want ours to be one of the three, [here is what Inzeedo POS does](/pos-system). Bring your ten products.
+If you want ours to be one of the three, [here is what Inzeedo POS does](/pos-system). Bring your ten products. For a local cost example in rupees and five checks before you pay, read our [Best POS system in Kalmunai guide](/blog/best-pos-system-in-kalmunai).

@@ -4,7 +4,7 @@ import { PLACES, PROVINCES } from "@/lib/places";
 import { SITE, ask, meta } from "@/lib/site";
 
 export const metadata = meta({ title: "Software and POS Support Across Sri Lanka", desc: "Inzeedo sets up POS, ERP and custom software at your place in the Eastern Province and Colombo, and online in every other district.", path: "/locations" });
-const row = (p) => [p.slug, p.area, p.short, p.near || p.towns.map((t) => t[0]).join(", "), p.name];
+const row = (p) => [p.slug, p.area, p.short, p.near || p.towns.map((t) => t[0]).join(", "), p.name, p.link];
 const AREAS = [...PLACES.map(row), ["worldwide", "Outside Sri Lanka", "Websites, custom software and apps for clients abroad, in English.", "Remote work, wherever you are"]];
 
 export default function Locations() {
@@ -18,7 +18,7 @@ export default function Locations() {
         </div>
         <IslandMap />
       </section>
-      <ul className="areas">{AREAS.map(([id, n, t, towns, name]) => <li key={id} id={id}><h2>{n}</h2><div><p>{t}</p><small>{towns}</small>{name && <a className="link" href={`/locations/${id}`}>Software in {name}</a>}</div></li>)}</ul>
+      <ul className="areas">{AREAS.map(([id, n, t, towns, name, link]) => <li key={id} id={id}><h2>{n}</h2><div><p>{t}</p><small>{towns}</small>{name && <a className="link" href={`/locations/${id}`}>{link || `Software in ${name}`}</a>}</div></li>)}</ul>
       <section className="provinces" id="districts" aria-labelledby="d-h">
         <h2 id="d-h">All 25 districts</h2>
         <dl>{PROVINCES.map(([p, d]) => (

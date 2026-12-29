@@ -95,5 +95,35 @@ function Sscl() {
     </Box>
   );
 }
-const ALL = { serial: Serial, compare: Compare, margin: Margin, salary: Salary, gateway: Gateway, reorder: Reorder, sscl: Sscl };
+const POS_HARDWARE = [
+  ["pc", "All-in-one touch PC, single display", 179000],
+  ["scanner", "2D handheld barcode scanner", 14900],
+  ["printer", "80mm thermal receipt printer", 23900],
+  ["drawer", "Cash drawer", 16500],
+];
+function PosCost() {
+  const [software, setSoftware] = useState("150000"), [picked, setPicked] = useState({ scanner: true, printer: true, drawer: true });
+  const soft = Math.max(0, +software || 0), items = POS_HARDWARE.filter(([id]) => picked[id]), hardware = items.reduce((s, [, , p]) => s + p, 0);
+  const toggle = (id) => setPicked((x) => ({ ...x, [id]: !x[id] }));
+  return (
+    <Box className="d-calc d-poscost" title="Work out the counter cost" text="Start with Inzeedo POS and the hardware most shops need, or add a touch PC and change the software price to match another quote.">
+      <div className="fields">
+        <label className="num"><span>Software price (LKR)</span><input type="number" min="0" inputMode="numeric" value={software} onChange={(e) => setSoftware(e.target.value)} /></label>
+      </div>
+      <fieldset className="pos-pick">
+        <legend>Hardware to include</legend>
+        {POS_HARDWARE.map(([id, name, price]) => (
+          <label key={id}><input type="checkbox" checked={!!picked[id]} onChange={() => toggle(id)} /><span>{name}</span><b>{lkr(price)}</b></label>
+        ))}
+      </fieldset>
+      <div className="sums" aria-live="polite">
+        <p><span>Software, once</span><b>{lkr(soft)}</b></p>
+        <p><span>Hardware ({items.length} {items.length === 1 ? "item" : "items"})</span><b>{lkr(hardware)}</b></p>
+        <p className="sum"><span>Total to start</span><b>{lkr(soft + hardware)}</b></p>
+        <p className="says">Hardware prices are examples from the BISON POS public catalogue, checked 29 December 2026. UPS, monitor, cables, delivery and installation are not included. Confirm compatibility, warranty and current prices before buying.</p>
+      </div>
+    </Box>
+  );
+}
+const ALL = { serial: Serial, compare: Compare, margin: Margin, salary: Salary, gateway: Gateway, reorder: Reorder, sscl: Sscl, poscost: PosCost };
 export default function Tool({ id }) { const T = ALL[id]; return <T />; }

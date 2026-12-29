@@ -2,7 +2,7 @@ import Image from "next/image";
 import Shell, { Crumbs } from "@/components/Shell";
 import TownMap from "@/components/TownMap";
 import IslandMap from "@/components/IslandMap";
-import { PLACES, place } from "@/lib/places";
+import { PLACES, OFFICE, place } from "@/lib/places";
 import { CASES, page } from "@/lib/pages";
 import { SITE, ask, meta, shot } from "@/lib/site";
 
@@ -15,10 +15,19 @@ export async function generateMetadata({ params }) {
 
 export default async function Town({ params }) {
   const p = place((await params).town), up = [["Where we work", "/locations"]], job = CASES.find((c) => c.id === p.proof);
-  const ld = { "@type": "Service", name: p.title, serviceType: "POS and business software", description: p.desc, url: `${SITE.url}/locations/${p.slug}`,
-    provider: { "@type": "Organization", "@id": `${SITE.url}/#organization`, name: SITE.name, url: SITE.url }, areaServed: (p.towns ? p.towns.map((t) => t[0]) : p.near.split(/, | and (?=[A-Z])/)).filter((n) => !/nearby/.test(n)).map((name) => ({ "@type": "Place", name: `${name}, Sri Lanka` })) };
+  const areas = (p.towns ? p.towns.map((t) => t[0]) : p.near.split(/, | and (?=[A-Z])/)).filter((n) => !/nearby/.test(n));
+  const ld = [
+    { "@type": "Service", name: p.title, serviceType: "POS and business software", description: p.desc, url: `${SITE.url}/locations/${p.slug}`,
+      provider: { "@type": "Organization", "@id": `${SITE.url}/#organization`, name: SITE.name, url: SITE.url }, areaServed: areas.map((name) => ({ "@type": "Place", name: `${name}, Sri Lanka` })) },
+    { "@type": ["Organization", "ProfessionalService", "LocalBusiness"], "@id": `${SITE.url}/#organization`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/brand/logo-square.png`, image: `${SITE.url}/opengraph-image`, description: SITE.description, email: SITE.email, telephone: SITE.tel,
+      address: { "@type": "PostalAddress", streetAddress: SITE.address.street, addressLocality: SITE.address.city, addressRegion: SITE.address.region, addressCountry: "LK" },
+      geo: { "@type": "GeoCoordinates", latitude: OFFICE[1], longitude: OFFICE[2] },
+      openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "08:30", closes: "18:30" },
+      areaServed: "Sri Lanka", sameAs: SITE.social.map((s) => s[1]) },
+    { "@type": "FAQPage", mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  ];
   return (
-    <Shell tone={p.tone} trail={[...up, [p.name, `/locations/${p.slug}`]]} ld={[ld]}>
+    <Shell tone={p.tone} trail={[...up, [p.name, `/locations/${p.slug}`]]} ld={ld}>
       <section className="p-hero town-hero">
         <div className="p-copy">
           <Crumbs trail={up} />
@@ -33,6 +42,21 @@ export default async function Town({ params }) {
         <h2 id="w-h">{p.head}</h2>
         <ul>{p.work.map(([n, t, h, l]) => <li key={n}><h3>{n}</h3><div><p>{t}</p><a className="link" href={h}>{l}</a></div></li>)}</ul>
       </section>
+
+      {p.cost && (
+        <section className="town-cost" aria-labelledby="c-h">
+          <h2 id="c-h">{p.cost.head}</h2>
+          <div className="town-cost-in">
+            <p>{p.cost.lead}</p>
+            <table>
+              <thead><tr><th>Item</th><th>Example price</th></tr></thead>
+              <tbody>{p.cost.rows.map(([k, v]) => <tr key={k}><td>{k}</td><td>{v}</td></tr>)}</tbody>
+            </table>
+            <p className="town-cost-note">{p.cost.note}</p>
+            {p.cost.link && <a className="link" href={p.cost.link[1]}>{p.cost.link[0]}</a>}
+          </div>
+        </section>
+      )}
 
       <section className="list" aria-labelledby="v-h">
         <h2 id="v-h">{p.visit[0]}</h2>
