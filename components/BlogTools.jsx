@@ -66,6 +66,8 @@ const Gateway = () => <Calc title="What a month of card payments costs" text="Lo
   rows={({ sales }) => [["PayHere Lite, 3.30%", sales > 200000 ? "Over the limit" : lkr(sales * .033)], ["PayHere Plus, 2.99% and LKR 3,990", sales > 3000000 ? "Over the limit" : lkr(sales * .0299 + 3990)], ["PayHere Premium, 2.69% and LKR 9,990", lkr(sales * .0269 + 9990)], ["WEBXPAY Starter, 3.80% and LKR 10,000 a year", lkr(sales * .038 + 10000 / 12)], "Setup fees, taxes on the fees and foreign cards are not included. Ask for a written quote before you sign."]} />;
 const Reorder = () => <Calc title="When should you order again?" text="Your reorder level for one item." fields={[["day", "Sold in a day", 6], ["wait", "Days until delivery", 5], ["safe", "Extra days to be safe", 2]]}
   rows={({ day, wait, safe }) => [["Used while you wait", `${Math.ceil(day * wait)} pieces`], ["Safety stock", `${Math.ceil(day * safe)} pieces`], ["Order when you have", `${Math.ceil(day * (wait + safe))} left`, true]]} />;
+const Cake = () => <Calc title="What should this cake cost?" text="The numbers are the butter cake from this article. Change them to your own." fields={[["mix", "Ingredients (LKR)", 1761], ["waste", "Waste (% of ingredients)", 5], ["box", "Packaging (LKR)", 180], ["power", "Gas or electricity (LKR)", 100], ["hours", "Hours of work", 1.5], ["pay", "Pay for one hour (LKR)", 400], ["keep", "Margin you want (%)", 25]]}
+  rows={({ mix, waste, box, power, hours, pay, keep }) => { const work = hours * pay, lost = mix * waste / 100, cost = mix + lost + box + power + work, ok = keep < 100, price = ok ? Math.ceil(Math.round(cost / (1 - keep / 100) * 100) / 5000) * 50 : 0; return [["Waste", lkr(lost)], ["Your work", lkr(work)], ["Full cost of the cake", lkr(cost), true], ...(ok ? [["Price to charge, rounded up to LKR 50", lkr(price), true], ["Profit after paying for your work", lkr(price - cost)]] : ["The margin must be less than 100%."])]; }} />;
 const SSCL_KINDS = [
   ["retail", "Shop (retail or wholesale)", 0.5, "1.25%"],
   ["dist", "Registered distributor", 0.25, "0.625%"],
@@ -125,5 +127,5 @@ function PosCost() {
     </Box>
   );
 }
-const ALL = { serial: Serial, compare: Compare, margin: Margin, salary: Salary, gateway: Gateway, reorder: Reorder, sscl: Sscl, poscost: PosCost };
+const ALL = { serial: Serial, compare: Compare, margin: Margin, salary: Salary, gateway: Gateway, reorder: Reorder, sscl: Sscl, poscost: PosCost, cake: Cake };
 export default function Tool({ id }) { const T = ALL[id]; return <T />; }

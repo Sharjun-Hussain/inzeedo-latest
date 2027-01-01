@@ -128,7 +128,7 @@ Text starts here.
 
 Things you can put in the text, each on its own line:
 
-- `{{tool:margin}}` profit calculator, `{{tool:salary}}` EPF and ETF, `{{tool:gateway}}` card fees, `{{tool:reorder}}` when to order, `{{tool:compare}}` one-time or monthly, `{{tool:serial}}` tax invoice number, `{{tool:poscost}}` POS software and hardware cost
+- `{{tool:margin}}` profit calculator, `{{tool:salary}}` EPF and ETF, `{{tool:gateway}}` card fees, `{{tool:reorder}}` when to order, `{{tool:compare}}` one-time or monthly, `{{tool:serial}}` tax invoice number, `{{tool:poscost}}` POS software and hardware cost, `{{tool:cake}}` cake cost and price
 - `{{demo:till}}` `{{demo:invoice}}` `{{demo:expiry}}` `{{demo:sanda}}` `{{demo:gold}}` `{{demo:batch}}` `{{demo:order}}` `{{demo:warranty}}` `{{demo:whatsapp}}`
 
 On a phone, every table row becomes a small card and the first column is its title. So use a table only when the other columns describe the first one. Two separate lists ("buy now" and "can wait") must be two lists, not one table.
@@ -227,10 +227,10 @@ Add a line here with each new article.
 | mosque accounts, sanda | mosque-accounts-sanda |
 | how to sell on whatsapp sri lanka | how-to-sell-on-whatsapp-sri-lanka |
 | best pos system in kalmunai | best-pos-system-in-kalmunai |
+| cake costing | cake-costing-sri-lanka |
 
 **Good next questions**
 
-- Bakery cost calculation, with a sheet to download
 - How to sell on WhatsApp and take orders without losing them
 - Hardware shop: selling by feet, kilo and piece
 - Distributors: how to control reps, orders and collections

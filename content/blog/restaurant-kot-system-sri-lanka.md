@@ -74,7 +74,7 @@ If this alone fixes your problem, wait with the software. If you cannot read the
 - **Split bills**, by person or by item.
 - **Takeaway and delivery** in the same list as the tables.
 - **Service charge** that you can switch on for dining and off for takeaway.
-- **Recipe stock**, so one kottu takes its roti, egg and chicken out of the stock.
+- **Recipe stock**, so one kottu takes its roti, egg and chicken out of the stock. To find what one recipe costs, follow the steps in [our cake costing guide](/blog/cake-costing-sri-lanka).
 - **Work without internet**, because Friday night will not wait. More about that in [our offline guide](/blog/pos-system-without-internet).
 
 ## Questions for the seller

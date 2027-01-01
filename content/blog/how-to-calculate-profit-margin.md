@@ -80,7 +80,7 @@ Your cost is not only the number on the supplier's bill.
 - **Card fees.** About 3% of the sale, which can be a big part of a small margin.
 - **Credit.** Money that comes after two months cannot buy stock today.
 
-Gold shops have extra lines, such as wastage and making charge. We show [a full gold bill here](/blog/gold-jewellery-bill-calculation).
+Bakers must also count their hours. Here is [a full cake costing example with a free sheet](/blog/cake-costing-sri-lanka). Gold shops have extra lines, such as wastage and making charge. We show [a full gold bill here](/blog/gold-jewellery-bill-calculation).
 
 ## Watch the maximum retail price
 
