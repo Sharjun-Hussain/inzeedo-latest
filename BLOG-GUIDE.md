@@ -228,6 +228,7 @@ Add a line here with each new article.
 | how to sell on whatsapp sri lanka | how-to-sell-on-whatsapp-sri-lanka |
 | best pos system in kalmunai | best-pos-system-in-kalmunai |
 | cake costing | cake-costing-sri-lanka |
+| how to choose an lms in sri lanka | how-to-choose-lms-sri-lanka |
 
 **Good next questions**
 

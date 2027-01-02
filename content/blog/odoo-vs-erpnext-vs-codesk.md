@@ -93,5 +93,6 @@ Our [ERP price guide](/blog/erp-system-price-sri-lanka) explains each part of th
 - **IT team and special processes?** Look at ERPNext first.
 - **Many departments, website and marketing in one place?** Look at Odoo first.
 - **Shops, stock, reps and accounts in Sri Lanka?** Put [CoDesk](/codesk) on your list.
+- **Private institute or academy managing leads, fees and Moodle?** Read [how to choose an LMS in Sri Lanka](/blog/how-to-choose-lms-sri-lanka).
 
 Then see two of them with your own products and one normal day of work: a purchase, a sale, a return, a credit payment and the evening report. The right one will feel obvious.
