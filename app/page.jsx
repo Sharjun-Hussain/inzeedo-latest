@@ -51,7 +51,7 @@ export default function Home() {
         </section>
 
         <section className="about" data-stage="about" aria-label="About Inzeedo">
-          <p>We are a software team based in Sainthamaruthu, building for shops, distributors, campuses and masjids. We sit with the people who will use it, build what they need, and answer the phone after launch.</p>
+          <p>Most software companies disappear after payment. We do the opposite. From Sainthamaruthu, we build POS, ERP, LMS and custom systems for Sri Lankan teams, train your staff in Tamil, Sinhala or English, and stay on WhatsApp when you need help.</p>
         </section>
 
         <section id="services" className="services swap" data-stage="services" data-swap aria-labelledby="services-h">
