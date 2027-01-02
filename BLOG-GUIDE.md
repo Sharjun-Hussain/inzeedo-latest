@@ -229,6 +229,8 @@ Add a line here with each new article.
 | best pos system in kalmunai | best-pos-system-in-kalmunai |
 | cake costing | cake-costing-sri-lanka |
 | how to choose an lms in sri lanka | how-to-choose-lms-sri-lanka |
+| whatsapp business app vs api sri lanka | whatsapp-business-app-vs-api-sri-lanka |
+| koko vs mintpay merchant fees sri lanka | koko-vs-mintpay-merchant-fees-sri-lanka |
 
 **Good next questions**
 

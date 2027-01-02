@@ -86,4 +86,4 @@ You do. If you want to include it in your price, do it for everything, quietly. 
 - **Growing:** look at your real card sales of the last three months, put them in the calculator and call two companies.
 - **Large:** ask for your own rate. The published price is where the talk begins.
 
-Don't build your shop around one gateway. A good [online store](/web-development/ecommerce) lets you change it later without starting again. In your physical shop, [LANKAQR](/blog/lankaqr-payment-for-shops) is cheaper than all of these.
+Don't build your shop around one gateway. A good [online store](/web-development/ecommerce) lets you change it later without starting again. If customers ask to split payments, compare [Koko vs Mintpay merchant fees](/blog/koko-vs-mintpay-merchant-fees-sri-lanka) before turning them on. In your physical shop, [LANKAQR](/blog/lankaqr-payment-for-shops) is cheaper than all of these.

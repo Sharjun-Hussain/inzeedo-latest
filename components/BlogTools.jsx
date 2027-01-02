@@ -64,6 +64,20 @@ const Salary = () => <Calc title="EPF and ETF for one employee" text="Use monthl
   rows={({ basic, extra, ot }) => { const e = basic + extra; return [["Earnings for EPF and ETF", lkr(e)], ["EPF taken from the employee, 8%", lkr(e * .08)], ["EPF paid by you, 12%", lkr(e * .12)], ["ETF paid by you, 3%", lkr(e * .03)], ["Employee receives", lkr(e * .92 + ot), true], ["Total cost to you", lkr(e * 1.15 + ot), true], "Income tax, loans, no-pay days and other deductions are not included."]; }} />;
 const Gateway = () => <Calc title="What a month of card payments costs" text="Local Visa and Mastercard, at the rates each company showed in December 2026." fields={[["sales", "Online card sales in a month (LKR)", 150000]]}
   rows={({ sales }) => [["PayHere Lite, 3.30%", sales > 200000 ? "Over the limit" : lkr(sales * .033)], ["PayHere Plus, 2.99% and LKR 3,990", sales > 3000000 ? "Over the limit" : lkr(sales * .0299 + 3990)], ["PayHere Premium, 2.69% and LKR 9,990", lkr(sales * .0269 + 9990)], ["WEBXPAY Starter, 3.80% and LKR 10,000 a year", lkr(sales * .038 + 10000 / 12)], "Setup fees, taxes on the fees and foreign cards are not included. Ask for a written quote before you sign."]} />;
+const Bnpl = () => <Calc title="What you really keep on one sale" text="Compare cash, LANKAQR, card and buy now, pay later. Change the BNPL rate to match your written quote." fields={[["sale", "Selling price (LKR)", 10000], ["cost", "Your item cost (LKR)", 7500], ["bnpl", "BNPL merchant fee (%)", 12]]}
+  rows={({ sale, cost, bnpl }) => {
+    const qrFee = sale <= 5000 ? 0 : sale * 0.01;
+    const cardFee = sale * 0.033;
+    const bnplFee = sale * (Math.min(bnpl, 100) / 100);
+    const fmt = (fee) => `${lkr(sale - fee)} (profit ${lkr(sale - fee - cost).replace("LKR -", "- LKR ")})`;
+    return [
+      ["Cash (0% fee)", fmt(0)],
+      [sale <= 5000 ? "LANKAQR (0% up to LKR 5,000)" : "LANKAQR (1% example above LKR 5,000)", fmt(qrFee)],
+      ["Local card, PayHere Lite (3.30%)", fmt(cardFee)],
+      [`BNPL at ${bnpl}% (fee ${lkr(bnplFee)})`, fmt(bnplFee), true],
+      "Taxes on gateway fees and any separate fixed monthly charges are not included. Confirm exact rates in your merchant contract.",
+    ];
+  }} />;
 const Reorder = () => <Calc title="When should you order again?" text="Your reorder level for one item." fields={[["day", "Sold in a day", 6], ["wait", "Days until delivery", 5], ["safe", "Extra days to be safe", 2]]}
   rows={({ day, wait, safe }) => [["Used while you wait", `${Math.ceil(day * wait)} pieces`], ["Safety stock", `${Math.ceil(day * safe)} pieces`], ["Order when you have", `${Math.ceil(day * (wait + safe))} left`, true]]} />;
 const Cake = () => <Calc title="What should this cake cost?" text="The numbers are the butter cake from this article. Change them to your own." fields={[["mix", "Ingredients (LKR)", 1761], ["waste", "Waste (% of ingredients)", 5], ["box", "Packaging (LKR)", 180], ["power", "Gas or electricity (LKR)", 100], ["hours", "Hours of work", 1.5], ["pay", "Pay for one hour (LKR)", 400], ["keep", "Margin you want (%)", 25]]}
@@ -127,5 +141,5 @@ function PosCost() {
     </Box>
   );
 }
-const ALL = { serial: Serial, compare: Compare, margin: Margin, salary: Salary, gateway: Gateway, reorder: Reorder, sscl: Sscl, poscost: PosCost, cake: Cake };
+const ALL = { serial: Serial, compare: Compare, margin: Margin, salary: Salary, gateway: Gateway, bnpl: Bnpl, reorder: Reorder, sscl: Sscl, poscost: PosCost, cake: Cake };
 export default function Tool({ id }) { const T = ALL[id]; return <T />; }

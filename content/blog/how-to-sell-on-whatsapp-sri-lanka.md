@@ -113,7 +113,7 @@ If one person answers the chats and you get a handful of orders a day, the free 
 
 When several staff must answer the same number, larger teams use the **WhatsApp Business Platform**. Meta charges for each delivered message, by category. Service messages, and utility replies sent in response to a customer, are free. Messages are also free for 72 hours when the customer arrives from a click-to-WhatsApp ad or a Facebook Page button. Rates differ by market, so ask a provider for a written quote.
 
-The platform also connects to an ERP or CRM, which the free app does not do by itself. At Inzeedo, [our integrations](/integrations) can send order updates and payment reminders on WhatsApp or SMS. If you run a private institute taking student inquiries on WhatsApp, read [how to choose an LMS in Sri Lanka](/blog/how-to-choose-lms-sri-lanka). If you want customers to browse and pay without waiting, an [online store](/web-development/ecommerce) starts from LKR 140,000, and Inzeedo POS keeps counter bills, stock and credit together.
+The platform also connects to an ERP or CRM, which the free app does not do by itself. Read our full [WhatsApp Business App vs API pricing guide](/blog/whatsapp-business-app-vs-api-sri-lanka) to compare Sri Lanka's per-message rates. At Inzeedo, [our integrations](/integrations) can send order updates and payment reminders on WhatsApp or SMS. If you run a private institute taking student inquiries on WhatsApp, read [how to choose an LMS in Sri Lanka](/blog/how-to-choose-lms-sri-lanka). If you want customers to browse and pay without waiting, an [online store](/web-development/ecommerce) starts from LKR 140,000, and Inzeedo POS keeps counter bills, stock and credit together.
 
 ## A five-day start
 
