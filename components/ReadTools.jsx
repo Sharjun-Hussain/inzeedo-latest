@@ -32,7 +32,7 @@ export function Share({ title, url }) {
   return (
     <div className="share">
       <a className="btn" href={`https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`} target="_blank" rel="noopener">Share on WhatsApp</a>
-      <button type="button" className="link" onClick={copy}>{done ? "Link copied" : "Copy the link"}</button>
+      <button type="button" className="link notranslate" translate="no" onClick={copy}>{done ? "Link copied" : "Copy the link"}</button>
     </div>
   );
 }

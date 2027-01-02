@@ -13,7 +13,7 @@ const COLS = [
 
 export default function Footer({ cta = true }) {
   return (
-    <footer className="end over">
+    <footer className="end over notranslate" translate="no">
       {cta && (
         <div className="end-cta">
           <h2>Tell us what slows you down.</h2>

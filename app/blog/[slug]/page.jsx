@@ -3,6 +3,7 @@ import Cover from "@/components/Cover";
 import PostCards from "@/components/PostCards";
 import Demo from "@/components/Demos";
 import Tool from "@/components/BlogTools";
+import TranslateBar from "@/components/TranslateBar";
 import { Contents, Share } from "@/components/ReadTools";
 import { AUTHORS, POSTS, card, category, post, related } from "@/lib/blog";
 import { nice } from "@/lib/date";
@@ -30,14 +31,18 @@ export default async function Article({ params }) {
             <h1>{p.title}</h1>
             <p>{p.excerpt}</p>
             <small>{who.name}, <time dateTime={p.updated}>{p.updated === p.date ? "" : "updated "}{nice(p.updated)}</time>, {p.minutes} min read</small>
+            <TranslateBar place="hero" />
           </div>
           <Cover art={p.art} cat={p.category} />
         </header>
         <div className="sheet">
-          <aside><Contents toc={p.toc} /></aside>
+          <aside className="rail">
+            <TranslateBar place="rail" />
+            <Contents toc={p.toc} />
+          </aside>
           <div className="prose">
             {p.takeaways && <div className="short"><h2>The short answer</h2><ul>{p.takeaways.map((t) => <li key={t}>{t}</li>)}</ul></div>}
-            {p.body.map((b, i) => b.html ? <div key={i} className="md" dangerouslySetInnerHTML={{ __html: b.html }} /> : b.demo ? <Demo key={i} id={b.demo} /> : <Tool key={i} id={b.tool} />)}
+            {p.body.map((b, i) => b.html ? <div key={i} className="md" dangerouslySetInnerHTML={{ __html: b.html }} /> : b.demo ? <div key={i} className="notranslate" translate="no"><Demo id={b.demo} /></div> : <div key={i} className="notranslate" translate="no"><Tool id={b.tool} /></div>)}
             {p.faq && <section className="asked"><h2>Questions people ask</h2>{p.faq.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>}
             {p.sources && <section className="sources"><h2>Where this comes from</h2><ul>{p.sources.map(([n, u]) => <li key={u}><a href={u} target="_blank" rel="noopener">{n}</a></li>)}</ul></section>}
             <footer className="signed"><div><strong>{who.name}</strong><p>{who.about}</p></div><Share title={p.title} url={url} /></footer>

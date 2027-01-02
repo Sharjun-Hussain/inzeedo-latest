@@ -17,7 +17,7 @@ export default function Header() {
   }, [open]);
   const chat = ask("Hello Inzeedo, I would like to talk about a project.");
   return (
-    <header className={open ? "top is-open" : "top"}>
+    <header className={open ? "top is-open notranslate" : "top notranslate"} translate="no">
       <a href="/" className="logo" onClick={() => setOpen(false)}>
         <Image src="/brand/symbol.webp" alt="" width={192} height={192} sizes="40px" priority />
         <Image src="/brand/wordmark.webp" alt="Inzeedo" width={585} height={120} sizes="130px" priority />
