@@ -88,7 +88,8 @@ section { position: relative; }
 .svc-list article { padding: 40px var(--pad); }
 .svc-list h3 { font-size: clamp(38px, 4.9vw, 88px); line-height: 1.02; letter-spacing: -.045em; }
 .svc-list p { max-width: 32ch; font-size: clamp(17px, 1.45vw, 23px); line-height: 1.38; }
-.gl .svc-list article { position: absolute; inset: 0 auto 0 0; width: 46%; padding: 70px 0 0 var(--pad); display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.gl .svc-list article { position: absolute; inset: 0 auto 0 0; width: 46%; padding: 70px 0 0 var(--pad); display: flex; flex-direction: column; justify-content: center; gap: 24px; pointer-events: none; visibility: hidden; transition: visibility 0s .3s; }
+.gl .svc-list article.on { pointer-events: auto; visibility: visible; transition-delay: 0s; }
 /* Phones and upright tablets get a picture of each object: live 3D there costs too much while scrolling (see LITE in World.jsx) */
 .svc-art { display: none; position: relative; order: -1; } .svc-art img { object-fit: contain; }
 .flat .svc-art { display: block; width: min(100%, 420px); aspect-ratio: 4/3; }
@@ -124,8 +125,8 @@ section { position: relative; }
 .codesk-text > p { padding: 20px 0 34px; max-width: 32ch; font-size: clamp(17px, 1.3vw, 21px); }
 .codesk-caps li { padding-bottom: 20px; } .codesk-caps h3 { font-size: clamp(26px, 2.3vw, 40px); padding-bottom: 10px; } .codesk-caps p { max-width: 32ch; }
 .gl .codesk-caps { display: grid; padding-bottom: 14px; }
-.gl .codesk-caps li { grid-area: 1/1; opacity: 0; transform: translateY(24px); transition: opacity .3s, transform .6s var(--out); }
-.gl .codesk-caps .past { transform: translateY(-24px); } .gl .codesk-caps .on { opacity: 1; transform: none; transition-delay: .15s; }
+.gl .codesk-caps li { grid-area: 1/1; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(24px); transition: opacity .3s, transform .6s var(--out), visibility 0s .3s; }
+.gl .codesk-caps .past { transform: translateY(-24px); } .gl .codesk-caps .on { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition-delay: .15s, .15s, 0s; }
 .deck-wrap { perspective: 1500px; min-width: 0; }
 .deck { max-width: calc((100svh - 190px) * 1.9); display: grid; gap: 20px; transform-style: preserve-3d; }
 .deck figure { position: relative; padding-bottom: 7%; }
