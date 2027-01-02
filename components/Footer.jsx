@@ -4,7 +4,7 @@ import { PLACES } from "@/lib/places";
 
 const list = (k) => kind(k).map((p) => [p.name, `/${p.slug}`]);
 const COLS = [
-  ["Products", [...list("product"), ["Windows app", "/download"], ["Learning Management System (LMS) for Private Institutes", "https://lms.inzeedo.lk"]]],
+  ["Products", [...list("product"), ["Windows app", "/download"]]],
   ["Services", list("service")],
   ["Industries", list("solution")],
   ["Locations", [...PLACES.map((p) => [p.name, `/locations/${p.slug}`]), ["All 25 districts", "/locations#districts"]]],

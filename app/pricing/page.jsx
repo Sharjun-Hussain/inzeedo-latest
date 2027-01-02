@@ -20,6 +20,7 @@ export default function Pricing() {
         <h2 id="m-h">Priced for your size</h2>
         <dl>
           <div><dt><a href="/codesk">CoDesk ERP</a></dt><dd>Monthly subscription, based on branches and users. <a href={ask("Hello Inzeedo, please send me a CoDesk price. Branches: … Users: …")}>Ask for a price</a></dd></div>
+          <div><dt><a href="/lms">Inzeedo LMS</a></dt><dd>Quoted for your institute size, branches and integrations. <a href={ask("Hello Inzeedo, please send me an Inzeedo LMS price for my institute.")}>Ask for a price</a></dd></div>
           <div><dt><a href="/custom-software">Custom software</a></dt><dd>A fixed price for each stage, agreed in writing before we begin</dd></div>
           <div><dt><a href="/mobile-apps">Mobile apps</a></dt><dd>Quoted after a first talk about the screens you need</dd></div>
           <div><dt><a href="/integrations">ERP integrations</a></dt><dd>Quoted for each system we connect</dd></div>
